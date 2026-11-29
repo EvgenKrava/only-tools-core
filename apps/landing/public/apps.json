@@ -32,5 +32,14 @@
     },
     "shots": [],
     "invite": "mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite",
-    "url": "https://money.onlytools.click", "status": "invite" }
+    "url": "https://money.onlytools.click", "status": "invite" },
+  { "id": "assistant", "accent": "assistant", "icon": "assistant", "name": "Assistant",
+    "desc": {
+      "en": "A personal AI assistant in your own Telegram bot: reminders by text or voice.",
+      "uk": "Особистий AI-асистент у вашому власному Telegram-боті: нагадування текстом або голосом.",
+      "ru": "Личный AI-ассистент в вашем собственном Telegram-боте: напоминания текстом или голосом."
+    },
+    "shots": [],
+    "invite": "mailto:oldfromkb@gmail.com?subject=Assistant%20invite",
+    "url": "https://assistant.onlytools.click", "status": "invite" }
 ]

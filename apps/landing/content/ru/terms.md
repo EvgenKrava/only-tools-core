@@ -1,6 +1,6 @@
 ---
 title: Условия использования (публичная оферта) | Only Tools
-description: Договор публичной оферты об использовании приложений Only Tools: CarLog, FoodLog, GigHunter и MoneyLog.
+description: Договор публичной оферты об использовании приложений Only Tools: CarLog, FoodLog, GigHunter, MoneyLog и Assistant.
 kind: legal
 ---
 # Условия использования (договор публичной оферты)
@@ -11,9 +11,9 @@ kind: legal
 
 ## 1. Сервисы
 
-1. Only Tools — это набор веб-приложений: CarLog (сервисная книжка авто), FoodLog (дневник питания и калорий), GigHunter (уведомления о фриланс-заказах, по приглашениям) и MoneyLog (трекер личных финансов, по приглашениям).
+1. Only Tools — это набор веб-приложений: CarLog (сервисная книжка авто), FoodLog (дневник питания и калорий), GigHunter (уведомления о фриланс-заказах, по приглашениям), MoneyLog (трекер личных финансов, по приглашениям) и Assistant (личный AI-ассистент в Telegram, по приглашениям).
 2. Сервисы работают в браузере и могут быть установлены на телефон из браузера. Один аккаунт Only Tools открывает все приложения, к которым у Пользователя есть доступ.
-3. Каждое приложение описано на его странице: [CarLog](/carlog), [FoodLog](/foodlog), [GigHunter](/gighunter), [MoneyLog](/moneylog).
+3. Каждое приложение описано на его странице: [CarLog](/carlog), [FoodLog](/foodlog), [GigHunter](/gighunter), [MoneyLog](/moneylog), [Assistant](/assistant).
 
 ## 2. Аккаунт
 
