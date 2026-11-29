@@ -12,6 +12,7 @@ const ICON = {
   car: '<path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
   gig: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   money: '<path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M16 13h2"/>',
+  assistant: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
   food: '<path d="M12 21c-5 0-8-4-8-9 0-3 2-5 4-5 1.5 0 2.5.7 4 .7S14.5 7 16 7c2 0 4 2 4 5 0 5-3 9-8 9z"/><path d="M12 7c0-2 1-4 3-4"/>',
 }
 const svg = (id) => `<svg class="ot-icon" viewBox="0 0 24 24" ${P} aria-hidden="true">${ICON[id]}</svg>`
@@ -30,6 +31,7 @@ const APPS = [
   { id: 'foodlog', name: 'FoodLog', accent: 'food', icon: 'food' },
   { id: 'gighunter', name: 'GigHunter', accent: 'gig', icon: 'gig' },
   { id: 'moneylog', name: 'MoneyLog', accent: 'money', icon: 'money' },
+  { id: 'assistant', name: 'Assistant', accent: 'assistant', icon: 'assistant' },
 ]
 
 /** active: 'home' | 'plus' | an app id | null (blog, legal). */

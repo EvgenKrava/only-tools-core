@@ -7,12 +7,12 @@ kind: legal
 
 Effective date: 18 November 2026.
 
-This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}} ("we"), handles personal data in the Only Tools apps at onlytools.click: CarLog, FoodLog, GigHunter and MoneyLog. We follow the Law of Ukraine "On Personal Data Protection" and, for users in the EU, the GDPR.
+This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}} ("we"), handles personal data in the Only Tools apps at onlytools.click: CarLog, FoodLog, GigHunter, MoneyLog and Assistant. We follow the Law of Ukraine "On Personal Data Protection" and, for users in the EU, the GDPR.
 
 ## What we collect
 
 - **Account:** email address, name if you give it, and the sign-in method (password or Google). Passwords are stored by Amazon Cognito as salted hashes; we never see them.
-- **What you enter in the apps:** cars, service records, reminders, receipts and photos in CarLog; food entries, products, dishes, targets, height, weight and age in FoodLog; your profile, settings, Telegram bot token and Claude API key in GigHunter; your monobank personal token (stored encrypted with AWS KMS), accounts, transactions, categories, rules and budgets in MoneyLog.
+- **What you enter in the apps:** cars, service records, reminders, receipts and photos in CarLog; food entries, products, dishes, targets, height, weight and age in FoodLog; your profile, settings, Telegram bot token and Claude API key in GigHunter; your monobank personal token (stored encrypted with AWS KMS), accounts, transactions, categories, rules and budgets in MoneyLog; your Telegram bot token and, if you add it, your Anthropic API key (both stored encrypted with AWS KMS), your messages, reminders, reminder settings and the facts you ask it to remember in Assistant.
 - **Technical data:** server logs with IP address, browser type and errors, kept for up to 30 days to keep the service secure and working.
 - **Payments:** monobank processes card payments for Only Tools Plus and support payments. We receive only the payment status and amount, never card details. For subscriptions monobank keeps a card token so it can renew; you can remove it on the Plus page.
 
@@ -29,8 +29,9 @@ We do not sell personal data and do not use it for advertising.
 ## Who processes it for us
 
 - **Amazon Web Services** (region us-east-1, USA): hosting, database, file storage, sign-in.
-- **AI providers:** when you scan an invoice or chat in CarLog, the text or image is sent to Claude models through Amazon Bedrock or Anthropic. In GigHunter, job descriptions and your profile are sent to Anthropic with your own API key. These providers do not use the data to train models.
-- **Telegram:** GigHunter sends job alerts through the bot you connect.
+- **AI providers:** when you scan an invoice or chat in CarLog, the text or image is sent to Claude models through Amazon Bedrock or Anthropic. In GigHunter, job descriptions and your profile are sent to Anthropic with your own API key. In Assistant, your messages and the text of your voice messages are sent to Claude through Amazon Bedrock, or to Anthropic with your own API key. These providers do not use the data to train models.
+- **Telegram:** GigHunter sends job alerts through the bot you connect. Assistant receives your messages and sends replies and reminders through the bot you connect.
+- **Amazon Transcribe:** Assistant sends your voice messages to Amazon Transcribe to change them to text. We do not store the voice audio.
 - **monobank personal API:** MoneyLog uses the personal token you connect to read your accounts and statement. It cannot make payments.
 - **Open Food Facts:** FoodLog sends only the barcode you scan to look up a product.
 - **monobank (JSC "Universal Bank"):** card payments, if you buy a paid plan.
@@ -42,7 +43,7 @@ We use only what the apps need to work: sign-in tokens in your browser's storage
 
 ## How long we keep it
 
-Your data stays until you delete it or your account. GigHunter deletes found jobs after 30 days. After you delete your account, the data is erased from the live database right away and from backups within 35 days.
+Your data stays until you delete it or your account. GigHunter deletes found jobs after 30 days. Assistant keeps your reminders and facts until you delete them, and keeps the conversation history for 24 hours. After you delete your account, the data is erased from the live database right away and from backups within 35 days.
 
 ## Your rights
 
