@@ -21,8 +21,8 @@ Assistant works in a Telegram bot that you own. Write a message or send a voice 
 - **Repeats.** "Every Monday at 9 remind me about the report" gives a reminder every week.
 - **Snooze with one tap.** Each reminder has the buttons "+15 min", "+1 hour", "Tomorrow" and "Done".
 - **Lists.** "Add milk to the shopping list", "what is on the shopping list?". You also see the lists on the website.
-- **Morning brief.** Every morning at 08:00 the bot sends the tasks for today and your lists. You can change the time.
-- **Google Calendar.** Connect your calendar. The bot shows your events, finds free time and adds new reminders to the calendar.
+- **Morning brief.** Every morning at 08:00 the bot sends your reminders, tasks and important mail for today, and your lists. You can change the time.
+- **Google: Calendar, Gmail, Tasks, Contacts.** One connection. The bot shows your events and finds free time. It searches and summarizes mail, prepares replies and sends them only after you press "Send". It keeps your Google Tasks and finds addresses in your contacts.
 - **Answers in your language.** Write in English, and the answer is in English.
 
 ## How it works {#how}
