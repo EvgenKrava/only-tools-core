@@ -1,7 +1,7 @@
 # OnlyTools account: one Cognito user pool shared by every app, managed login on auth.onlytools.click.
 locals {
   auth_domain = "auth.${var.domain_name}"
-  apps        = ["carlog", "gighunter", "foodlog", "moneylog", "assistant"]
+  apps        = ["carlog", "gighunter", "foodlog", "moneylog", "assistant", "games"]
   # Roles are Cognito groups; they show up in tokens as cognito:groups.
   groups = merge(
     { "platform-admin" = "Opens the Only Tools admin panel; manages every user, role and app setting." },
@@ -10,7 +10,7 @@ locals {
     { "plus" = "Only Tools Plus subscriber. Billing adds and removes it; apps lift free limits for it." },
   )
   default_groups = ["carlog-user", "foodlog-user"] # GigHunter, MoneyLog and Assistant are invite-only
-  admin_groups   = ["platform-admin", "carlog-user", "gighunter-user", "foodlog-user", "moneylog-user", "assistant-user", "carlog-admin", "gighunter-admin", "foodlog-admin", "moneylog-admin", "assistant-admin"]
+  admin_groups   = ["platform-admin", "carlog-user", "gighunter-user", "foodlog-user", "moneylog-user", "assistant-user", "carlog-admin", "gighunter-admin", "foodlog-admin", "moneylog-admin", "assistant-admin", "games-user", "games-admin"]
   trigger_names  = ["pre-sign-up", "post-confirmation"]
 }
 
