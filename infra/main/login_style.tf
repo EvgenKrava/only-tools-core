@@ -86,6 +86,7 @@ locals {
     }
   }
 
+  # Cognito refuses a logo wider than 4:1, so the logo files have empty space above and below.
   login_assets = [
     { file = "logo-light.svg", category = "FORM_LOGO", color_mode = "LIGHT", extension = "SVG" },
     { file = "logo-dark.svg", category = "FORM_LOGO", color_mode = "DARK", extension = "SVG" },
