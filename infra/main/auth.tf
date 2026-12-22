@@ -187,6 +187,58 @@ resource "aws_cognito_user_pool_client" "app" {
   depends_on = [aws_cognito_identity_provider.google]
 }
 
+# CarLog inside ChatGPT. Same accounts and the same sign-in page, but its own client and its own
+# scopes: ChatGPT gets a token that only CarLog's plugin endpoint accepts, not the app's API.
+# The identifier must equal the `resource` in car-log/apps/api/src/mcp/config.ts.
+resource "aws_cognito_resource_server" "carlog_mcp" {
+  user_pool_id = aws_cognito_user_pool.main.id
+  name         = "CarLog plugin"
+  identifier   = "https://carlog.${var.domain_name}/mcp"
+  scope {
+    scope_name        = "read"
+    scope_description = "See your cars, service history, spending and reminders"
+  }
+  scope {
+    scope_name        = "write"
+    scope_description = "Add and change cars, service records and reminders"
+  }
+}
+
+resource "aws_cognito_user_pool_client" "carlog_chatgpt" {
+  name                                 = "carlog-chatgpt"
+  user_pool_id                         = aws_cognito_user_pool.main.id
+  generate_secret                      = false # public client; ChatGPT uses PKCE
+  supported_identity_providers         = concat(["COGNITO"], var.google_client_id == "" ? [] : ["Google"])
+  allowed_oauth_flows_user_pool_client = true
+  allowed_oauth_flows                  = ["code"]
+  allowed_oauth_scopes                 = aws_cognito_resource_server.carlog_mcp.scope_identifiers
+  callback_urls                        = var.carlog_chatgpt_callback_urls
+  explicit_auth_flows                  = ["ALLOW_REFRESH_TOKEN_AUTH"]
+  prevent_user_existence_errors        = "ENABLED"
+  enable_token_revocation              = true
+  access_token_validity                = 1
+  id_token_validity                    = 1
+  refresh_token_validity               = 30
+  token_validity_units {
+    access_token  = "hours"
+    id_token      = "hours"
+    refresh_token = "days"
+  }
+  depends_on = [aws_cognito_identity_provider.google]
+}
+
+resource "aws_cognito_managed_login_branding" "carlog_chatgpt" {
+  user_pool_id                = aws_cognito_user_pool.main.id
+  client_id                   = aws_cognito_user_pool_client.carlog_chatgpt.id
+  use_cognito_provided_values = true
+}
+
+resource "aws_ssm_parameter" "carlog_chatgpt_client" {
+  name  = "/onlytools/auth/clients/carlog-chatgpt"
+  type  = "String"
+  value = aws_cognito_user_pool_client.carlog_chatgpt.id
+}
+
 resource "aws_cognito_managed_login_branding" "app" {
   for_each                    = local.app_clients
   user_pool_id                = aws_cognito_user_pool.main.id
