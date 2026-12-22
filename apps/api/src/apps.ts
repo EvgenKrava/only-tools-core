@@ -12,13 +12,20 @@ export interface AppInfo {
   legacyPoolId?: string
   /** CloudFormation stack the app ran in before Terraform; its past cost still counts for the app. */
   legacyStack?: string
+  /** The first real action that counts as "started using": a row under USER#<sub> in the app's table. */
+  started?: { table: string; pk: string; sk: string; prefix: string; contains?: string }
 }
+
+const rows = (table: string, prefix: string) => ({ table, pk: 'pk', sk: 'sk', prefix })
 
 export const APP_INFO: AppInfo[] = [
   { id: 'core', name: 'Only Tools core', costTag: { key: 'Project', value: 'onlytools' }, lambdaPrefix: 'onlytools-' },
-  { id: 'carlog', name: 'CarLog', costTag: { key: 'Project', value: 'carlog' }, lambdaPrefix: 'carlog-', userGroup: 'carlog-user', legacyStack: 'CarLogStack' },
-  { id: 'gighunter', name: 'GigHunter', costTag: { key: 'Project', value: 'gighunter' }, lambdaPrefix: 'gighunter-', userGroup: 'gighunter-user' },
-  { id: 'foodlog', name: 'FoodLog', costTag: { key: 'Project', value: 'foodlog' }, lambdaPrefix: 'foodlog-', userGroup: 'foodlog-user' },
+  { id: 'carlog', name: 'CarLog', costTag: { key: 'Project', value: 'carlog' }, lambdaPrefix: 'carlog-', userGroup: 'carlog-user', legacyStack: 'CarLogStack',
+    started: { table: 'carlog', pk: 'PK', sk: 'SK', prefix: 'CAR#', contains: '#EVENT#' } },
+  { id: 'gighunter', name: 'GigHunter', costTag: { key: 'Project', value: 'gighunter' }, lambdaPrefix: 'gighunter-', userGroup: 'gighunter-user', started: rows('gighunter', 'MATCH#') },
+  { id: 'foodlog', name: 'FoodLog', costTag: { key: 'Project', value: 'foodlog' }, lambdaPrefix: 'foodlog-', userGroup: 'foodlog-user', started: rows('foodlog', 'DAY#') },
+  { id: 'moneylog', name: 'MoneyLog', costTag: { key: 'Project', value: 'moneylog' }, lambdaPrefix: 'moneylog-', userGroup: 'moneylog-user', started: rows('moneylog', 'TX#') },
+  { id: 'assistant', name: 'Assistant', costTag: { key: 'Project', value: 'assistant' }, lambdaPrefix: 'assistant-', userGroup: 'assistant-user', started: rows('assistant', 'HISTORY') },
 ]
 
 /** Which app a Cost Explorer group belongs to. Keys look like "Project$gighunter" and "aws:cloudformation:stack-name$CarLogStack". */
