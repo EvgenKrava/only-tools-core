@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from './auth'
-import { LangSwitch, LOCALE, useT } from './i18n'
+import { LOCALE, useT } from './i18n'
+import { BackHeader } from './parts'
 
 type Plan = 'monthly' | 'yearly' | 'lifetime'
 type Status = 'active' | 'canceled' | 'past_due' | 'expired'
@@ -34,12 +35,7 @@ export function Billing() {
 
   useEffect(() => { api<Summary>('/billing/admin/summary').then(setData).catch((e) => setError(e.message)) }, [])
 
-  const header = (
-    <header className="ot-header">
-      <h1 className="ot-h2">{t('billing')}</h1>
-      <span className="header-lang"><LangSwitch /></span>
-    </header>
-  )
+  const header = <BackHeader parent="/more" title={t('billing')} />
   if (error) return <>{header}<div className="ot-content"><p className="err">{error}</p></div></>
   if (!data) return <>{header}<div className="ot-content"><p className="ot-text">{t('loading')}</p></div></>
 

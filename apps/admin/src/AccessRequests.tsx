@@ -20,8 +20,9 @@ const mailto = (r: AccessRequest) => {
   return `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
-/** Requests from the public form, on top of the user list. onApproved lets the list show the new role. */
-export function AccessRequests({ onApproved }: { onApproved: () => void }) {
+/** Requests from the public form, on top of the user list. onApproved lets the list show the new role,
+ *  onWaiting keeps the number on the Users tab right. */
+export function AccessRequests({ onApproved, onWaiting }: { onApproved: () => void; onWaiting: (n: number) => void }) {
   const [data, setData] = useState<Data | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState('')
@@ -41,6 +42,7 @@ export function AccessRequests({ onApproved }: { onApproved: () => void }) {
   }
 
   const waiting = data?.requests.filter((r) => r.status === 'new') ?? []
+  useEffect(() => { if (data) onWaiting(waiting.length) }, [data, waiting.length, onWaiting])
   const totals = Object.entries(data?.totals ?? {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])
 
   return (
