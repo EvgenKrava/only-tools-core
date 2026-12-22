@@ -34,6 +34,7 @@ We do not sell personal data and do not use it for advertising.
 
 - **Amazon Web Services** (region us-east-1, USA): hosting, database, file storage, sign-in.
 - **AI providers:** when you scan an invoice or chat in CarLog, the text or image is sent to Claude models through Amazon Bedrock or Anthropic. These providers do not use the data to train models.
+- **ChatGPT (OpenAI):** only if you connect CarLog to ChatGPT. ChatGPT then receives the cars, service records, spending and reminders needed to answer you, and can save changes you ask for. OpenAI handles that data under its own privacy policy and your ChatGPT settings. You can disconnect CarLog in ChatGPT at any time.
 - **monobank personal API:** MoneyLog uses the personal token you connect to read your accounts and statement. It cannot make payments.
 - **Open Food Facts:** FoodLog sends only the barcode you scan to look up a product.
 - **monobank (JSC "Universal Bank"):** card payments, if you buy a paid plan.
