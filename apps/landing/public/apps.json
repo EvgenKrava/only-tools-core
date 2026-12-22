@@ -21,7 +21,7 @@
       "uk": "Радар фриланс-замовлень зі сповіщеннями в Telegram.",
       "ru": "Радар фриланс-заказов с уведомлениями в Telegram."
     },
-    "shots": ["/shots/gighunter/telegram-mobile.webp", "/shots/gighunter/jobs-mobile.webp"],
+    "shots": ["/shots/gighunter/jobs-mobile.webp", "/shots/gighunter/chat-mobile.webp"],
     "invite": "/access/?app=gighunter",
     "url": "https://gighunter.onlytools.click", "status": "invite" },
   { "id": "moneylog", "accent": "money", "icon": "money", "name": "MoneyLog",

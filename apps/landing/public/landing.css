@@ -9,7 +9,6 @@ body { overflow: hidden; }
 @container ot-shell (min-width: 640px) { .ot-header .ot-brand { visibility: hidden; } }
 .ot-tile__stat { display: flex; align-items: center; gap: var(--ot-s-2); flex-wrap: wrap; }
 .top-actions { display: flex; align-items: center; gap: var(--ot-s-2); margin-left: auto; }
-.top-actions .ot-segment button { padding: 7px 10px; }
 /* shared site nav (scripts/site-nav.mjs): Home, the app list, Plus, Support, Account — same order on every page */
 .ot-nav__apps { order: 0; }
 
@@ -120,6 +119,9 @@ body { overflow: hidden; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plus-teaser { background: #2b2440; box-shadow: inset 0 0 0 1px #453c58; } }
 
 .account__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account__lang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ot-line); }
+.account__lang > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.account__lang .ot-segment button { padding: 11px 14px; }
 
 /* footer: same three columns as the content pages */
 .foot { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); padding-top: 28px; border-top: 1px solid var(--ot-line); }
@@ -132,4 +134,4 @@ body { overflow: hidden; }
 /* scroll reveal (only when JS turned it on and motion is fine) */
 .js-reveal .reveal { opacity: 0; translate: 0 16px; transition: opacity .6s ease, translate .6s ease; }
 .js-reveal .reveal.is-in { opacity: 1; translate: 0 0; }
-.account[hidden], .plus-teaser[hidden] { display: none; }
+.plus-teaser[hidden] { display: none; }

@@ -1,7 +1,7 @@
 // Only Tools Plus: pricing, the signed-in user's subscription, and donations. Payments run through
 // monobank (plata by mono); the API lives at /api/billing/*.
 import { currentUser, signIn } from '/auth.js'
-import { LANGS, getLang, setLang } from '/i18n.js'
+import { getLang } from '/i18n.js'
 
 const T = {
   en: {
@@ -118,7 +118,7 @@ const CUR_UNIT = { en: { UAH: 'UAH', USD: 'USD' }, uk: { UAH: 'грн', USD: 'д
 
 const $ = (id) => document.getElementById(id)
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-let lang = getLang()
+const lang = getLang()
 const t = (k, vars = {}) => Object.entries(vars).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), T[lang][k] ?? T.en[k] ?? k)
 // Hryvnia for Ukraine, dollars for everyone else; the visitor can switch, and the choice is remembered here.
 const saved = { get: (k) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } }
@@ -160,8 +160,6 @@ function render() {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t) })
   // App links in the shared nav go to the app pages in the chosen language.
   document.querySelectorAll('.ot-nav__app').forEach((a) => { a.href = `${lang === 'en' ? '' : `/${lang}`}/${a.dataset.id}` })
-  $('lang').innerHTML = LANGS.map((l) =>
-    `<button lang="${l.code}" title="${l.name}" aria-pressed="${l.code === lang}" data-lang="${l.code}">${l.label}</button>`).join('')
   $('who').innerHTML = user
     ? `<a class="ot-avatar" href="/#account" title="${esc(user.email)}">${esc((user.name || user.email)[0].toUpperCase())}</a>`
     : `<button class="ot-btn ot-btn--sm" id="sign-in-top">${t('signIn')}</button>`
@@ -252,12 +250,6 @@ function renderDonate() {
   document.querySelector('[data-t="support.amount"]').textContent = t('support.amount', { cur: CUR_UNIT[lang][cur] })
   $('amounts').innerHTML = PRESETS[cur].map((a) => `<button type="button" aria-pressed="${a === v}" data-amount="${a}">${money(a * 100)}</button>`).join('')
 }
-
-$('lang').addEventListener('click', (e) => {
-  const code = e.target.closest('button')?.dataset.lang
-  if (!code || code === lang) return
-  lang = code; setLang(code); render()
-})
 
 $('plans').addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-plan]')

@@ -1,5 +1,5 @@
 import { currentUser, signIn, signOut } from '/auth.js'
-import { LANGS, getLang, setLang, pickText } from '/i18n.js'
+import { LANGS, getLang, setLang, shotSrc } from '/i18n.js'
 
 // Only Tools Plus and donations are paused (owner, 2026-11-27). Keep in step with scripts/site-nav.mjs.
 const PAYMENTS = false
@@ -62,6 +62,7 @@ const T = {
     'plusT.text': 'Every app works without paying. Only Tools Plus lifts the daily limits in all of them at once and keeps the project going.',
     'plusT.cta': 'See Plus', 'plusT.coffee': 'or just say thanks with a donation',
     'acc.title': 'Your Only Tools account',
+    'acc.guest': 'Account', 'acc.guestText': 'Sign in with email or Google. One account works in every app.', 'acc.lang': 'Language', 'acc.langHint': 'Same language in every Only Tools app.',
     'acc.signedIn': 'Signed in as <b>{email}</b>. This account works in every Only Tools app.',
     admin: 'Admin panel', signOut: 'Sign out', signIn: 'Sign in', plus: 'Only Tools Plus',
   },
@@ -121,6 +122,7 @@ const T = {
     'plusT.text': 'Усі застосунки працюють без оплати. Only Tools Plus знімає денні ліміти одразу в усіх і допомагає проєкту жити.',
     'plusT.cta': 'Дізнатися про Plus', 'plusT.coffee': 'або просто подякувати донатом',
     'acc.title': 'Ваш акаунт Only Tools',
+    'acc.guest': 'Акаунт', 'acc.guestText': 'Увійдіть через email або Google. Один акаунт для всіх застосунків.', 'acc.lang': 'Мова', 'acc.langHint': 'Одна мова в усіх застосунках Only Tools.',
     'acc.signedIn': 'Ви увійшли як <b>{email}</b>. Цей акаунт працює в усіх застосунках Only Tools.',
     admin: 'Адмін-панель', signOut: 'Вийти', signIn: 'Увійти', plus: 'Only Tools Plus',
   },
@@ -180,6 +182,7 @@ const T = {
     'plusT.text': 'Все приложения работают без оплаты. Only Tools Plus снимает дневные лимиты сразу во всех и помогает проекту жить.',
     'plusT.cta': 'Узнать про Plus', 'plusT.coffee': 'или просто сказать спасибо донатом',
     'acc.title': 'Ваш аккаунт Only Tools',
+    'acc.guest': 'Аккаунт', 'acc.guestText': 'Войдите через email или Google. Один аккаунт для всех приложений.', 'acc.lang': 'Язык', 'acc.langHint': 'Один язык во всех приложениях Only Tools.',
     'acc.signedIn': 'Вы вошли как <b>{email}</b>. Этот аккаунт работает во всех приложениях Only Tools.',
     admin: 'Админ-панель', signOut: 'Выйти', signIn: 'Войти', plus: 'Only Tools Plus',
   },
@@ -212,7 +215,7 @@ function showcase(a, i, t, pre) {
     ? `<a class="ot-btn" href="${esc(a.invite)}">${t(`${a.id}.cta`)}</a>`
     : `<a class="ot-btn" href="${esc(a.url)}">${user && has(a) ? t('open').replace('{app}', esc(a.name)) : t(`${a.id}.cta`)} ${icon('arrow')}</a>`
   const shots = (a.shots || []).map((src, n) =>
-    `<img class="app-row__shot app-row__shot--${n}" src="${esc(src)}" alt="" width="390" height="664" loading="lazy" decoding="async">`).join('')
+    `<img class="app-row__shot app-row__shot--${n}" src="${esc(shotSrc(src, lang))}" alt="" width="390" height="664" loading="lazy" decoding="async">`).join('')
   return `<article class="app-row reveal${i % 2 ? ' app-row--flip' : ''}" data-app="${a.accent}">
     <div class="app-row__art" aria-hidden="true">${shots}</div>
     <div class="app-row__copy">
@@ -236,9 +239,10 @@ function render() {
   // App links in the shared nav go to the app pages in the chosen language.
   document.querySelectorAll('.ot-nav__app').forEach((a) => { a.href = `${pre}/${a.dataset.id}` })
 
-  $('lang').innerHTML = LANGS.map((l) =>
-    `<button lang="${l.code}" title="${l.name}" aria-pressed="${l.code === lang}" data-lang="${l.code}">${l.label}</button>`).join('')
-
+  document.querySelectorAll('[data-shot]').forEach((img) => {
+    const src = shotSrc(img.dataset.shot, lang)
+    if (img.getAttribute('src') !== src) img.src = src
+  })
   $('showcase').innerHTML = apps.map((a, i) => showcase(a, i, t, pre)).join('')
 
   const link = (href, label) => `<a href="${href}">${esc(label)}</a>`
@@ -249,11 +253,18 @@ function render() {
     <nav aria-label="${esc(t('foot.legal'))}"><b>${esc(t('foot.legal'))}</b>${link(`${pre}/terms`, t('foot.terms'))}${link(`${pre}/privacy`, t('foot.privacy'))}${link(`${pre}/refunds`, t('foot.refunds'))}${link(`${pre}/contacts`, t('foot.contacts'))}</nav>
     <p class="ot-caption">© ${new Date().getFullYear()} Only Tools · onlytools.click</p>`
 
+  // The language picker lives in the account section, for guests too.
+  const langRow = `
+      <div class="account__lang">
+        <div><b id="lang-label">${t('acc.lang')}</b><span class="ot-caption">${t('acc.langHint')}</span></div>
+        <div class="ot-segment" id="lang" role="group" aria-labelledby="lang-label">${LANGS.map((l) =>
+    `<button lang="${l.code}" aria-pressed="${l.code === lang}" data-lang="${l.code}">${l.name}</button>`).join('')}</div>
+      </div>`
+
   if (user) {
     const initial = esc((user.name || user.email)[0].toUpperCase())
     $('who').innerHTML = `<a class="ot-avatar" href="#account" title="${esc(user.email)}">${initial}</a>`
     $('how-cta').innerHTML = ''
-    $('account').hidden = false
     $('account').innerHTML = `
       <h2 class="ot-h3">${t('acc.title')}</h2>
       <p class="ot-text">${t('acc.signedIn').replace('{email}', esc(user.email))}</p>
@@ -261,15 +272,17 @@ function render() {
         ${PAYMENTS ? `<a class="ot-btn ot-btn--sm${user.groups.includes('plus') ? ' ot-btn--soft' : ''}" href="/plus/">${t('plus')}</a>` : ''}
         ${isAdmin ? `<a class="ot-btn ot-btn--sm" href="/admin">${t('admin')}</a>` : ''}
         <button class="ot-btn ot-btn--sm ot-btn--outline" id="sign-out">${t('signOut')}</button>
-      </div>`
+      </div>${langRow}`
     $('sign-out').onclick = () => signOut()
   } else {
     // Signed out: the top bar button stays quiet so the hero button is the one that stands out.
     $('who').innerHTML = `<button class="ot-btn ot-btn--sm ot-btn--outline" id="sign-in-top">${t('signIn')}</button>`
     $('how-cta').innerHTML = `<button class="ot-btn" id="sign-in">${t('guest.cta')}</button>`
-    // #account (the nav's Account item) still has somewhere to land: the sign-in button.
-    $('account').hidden = true
-    $('sign-in').onclick = $('sign-in-top').onclick = () => signIn('/')
+    $('account').innerHTML = `
+      <h2 class="ot-h3">${t('acc.guest')}</h2>
+      <p class="ot-text">${t('acc.guestText')}</p>
+      <div class="account__actions"><button class="ot-btn ot-btn--sm" id="sign-in-acc">${t('signIn')}</button></div>${langRow}`
+    $('sign-in').onclick = $('sign-in-top').onclick = $('sign-in-acc').onclick = () => signIn('/')
   }
   reveal()
 }
@@ -285,18 +298,19 @@ function reveal() {
 }
 document.documentElement.classList.toggle('js-reveal', !!io)
 
-$('lang').addEventListener('click', (e) => {
-  const code = e.target.closest('button')?.dataset.lang
+$('account').addEventListener('click', (e) => {
+  const code = e.target.closest('[data-lang]')?.dataset.lang
   if (!code || code === lang) return
   lang = code
   setLang(code)
   render()
+  $('lang').querySelector('[aria-pressed="true"]').focus()
 })
 
 render()
-// The nav's "Account" item links to /#account; signed out, send it to the sign-in step instead.
-if (location.hash === '#account' && !user) $('how').scrollIntoView()
-// /#business is the link to send to clients; the app list above it renders late, so scroll again.
+// The app list renders late and pushes these sections down, so scroll to them again.
+if (location.hash === '#account') $('account').scrollIntoView()
+// /#business is the link to send to clients.
 if (location.hash === '#business') $('business')?.scrollIntoView()
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {})

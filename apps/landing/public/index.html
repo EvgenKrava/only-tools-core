@@ -47,7 +47,7 @@
     <main class="ot-main">
       <header class="ot-header">
         <a class="ot-brand" href="/"><span class="ot-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Only Tools</a>
-        <div class="top-actions"><div class="ot-segment" id="lang" role="group" aria-label="Language"></div><div id="who"></div></div>
+        <div class="top-actions"><div id="who"></div></div>
       </header>
       <div class="ot-content home">
         <section class="hero">
@@ -67,10 +67,21 @@
           </div>
           <div class="hero__art" aria-hidden="true">
             <span class="blob blob--car"></span><span class="blob blob--gig"></span><span class="blob blob--food"></span>
-            <img class="phone phone--l" src="/shots/gighunter/telegram-mobile.webp" alt="" width="390" height="664" fetchpriority="low">
-            <img class="phone phone--r" src="/shots/foodlog/diary-mobile.webp" alt="" width="390" height="664" fetchpriority="low">
-            <img class="phone phone--c" src="/shots/carlog/timeline-mobile.webp" alt="" width="390" height="664" fetchpriority="high">
+            <img class="phone phone--l" data-shot="/shots/gighunter/jobs-mobile.webp" alt="" width="390" height="664" fetchpriority="low">
+            <img class="phone phone--r" data-shot="/shots/foodlog/diary-mobile.webp" alt="" width="390" height="664" fetchpriority="low">
+            <img class="phone phone--c" data-shot="/shots/carlog/timeline-mobile.webp" alt="" width="390" height="664" fetchpriority="high">
           </div>
+          <script>
+            // Start loading the hero screenshots in the visitor's language before landing.js runs (same rule as i18n.js).
+            (function () {
+              var saved = (document.cookie.match(/(?:^|;\s*)ot_lang=(en|uk|ru)/) || [])[1]
+              var lang = saved || (navigator.languages || [navigator.language]).map(function (l) { return String(l).toLowerCase().slice(0, 2) })
+                .filter(function (l) { return /^(en|uk|ru)$/.test(l) })[0] || 'en'
+              document.querySelectorAll('[data-shot]').forEach(function (img) {
+                img.src = img.dataset.shot.replace(/^\/shots\/([^/]+)\//, '/shots/$1/' + lang + '/')
+              })
+            })()
+          </script>
         </section>
 
         <section class="showcase" id="apps" aria-labelledby="apps-title">
@@ -116,7 +127,7 @@
           </div>
         </section>
 
-        <section id="account" class="ot-card ot-card--flat account" hidden></section>
+        <section id="account" class="ot-card ot-card--flat account"></section>
 
         <footer class="foot" id="foot"></footer>
       </div>
