@@ -134,15 +134,12 @@ try {
     await page.getByText(t.cars[2]).waitFor()
     await save(page, 'carlog', lang, 'garage-mobile')
 
-    await page.goto(car)
-    await category(page)
-    const search = page.getByRole('textbox').first()
-    await search.waitFor()
-    await under(search, 120)
+    await page.goto(`${car}?tab=history`)
+    await page.getByText(t.service).first().waitFor()
     await save(page, 'carlog', lang, 'timeline-mobile')
 
-    await page.getByText(/^87.450 · /).first().click()
-    await page.getByText(t.service).waitFor()
+    await page.getByText(t.service).first().click()
+    await page.getByText(t.works[0][0]).first().waitFor()
     await under(page.getByText('2026', { exact: true }).first(), 110)
     await save(page, 'carlog', lang, 'event-mobile')
 
