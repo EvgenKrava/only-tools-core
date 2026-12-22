@@ -3,12 +3,18 @@ title: MoneyLog: a personal finance tracker with monobank import | Only Tools
 description: MoneyLog imports your monobank transactions, sorts spending into categories and tracks monthly budgets. Transfers between your own cards are not counted as spending. Invite only.
 app: money
 kind: app
+image: /shots/moneylog/og.jpg
 ---
 # See where your money goes.
 
 MoneyLog imports your monobank transactions, puts every purchase into a category and shows how your month compares with your budget.
 
 **[Request access](/access/?app=moneylog)** **[How it works](#how)**
+
+![The month on one screen](/shots/moneylog/overview-mobile.webp)
+![Limits by category](/shots/moneylog/budget-mobile.webp)
+![Every purchase sorted](/shots/moneylog/transactions-mobile.webp)
+![A review every week](/shots/moneylog/insights-mobile.webp)
 
 ## What you get
 
@@ -28,7 +34,9 @@ MoneyLog imports your monobank transactions, puts every purchase into a category
 
 ## Your token is protected
 
-MoneyLog reads your statement only. A monobank personal token cannot make payments. We encrypt the token with AWS KMS before we store it, and you can disconnect it at any time.
+MoneyLog reads your statement only. A monobank personal token cannot make payments. We encrypt the token before we store it, and you can disconnect it at any time.
+
+![On a laptop: the same month, more room](/shots/moneylog/overview-desktop.webp)
 
 ## We're opening access gradually.
 

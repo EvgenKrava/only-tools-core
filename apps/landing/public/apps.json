@@ -7,6 +7,15 @@
     },
     "shots": ["/shots/carlog/timeline-mobile.webp", "/shots/carlog/reminders-mobile.webp"],
     "url": "https://carlog.onlytools.click", "status": "live" },
+  { "id": "moneylog", "accent": "money", "icon": "money", "name": "MoneyLog",
+    "desc": {
+      "en": "A personal finance tracker that imports your monobank transactions.",
+      "uk": "Особистий трекер фінансів з імпортом операцій з monobank.",
+      "ru": "Личный трекер финансов с импортом операций из monobank."
+    },
+    "shots": ["/shots/moneylog/overview-mobile.webp", "/shots/moneylog/budget-mobile.webp"],
+    "invite": "/access/?app=moneylog",
+    "url": "https://money.onlytools.click", "status": "invite" },
   { "id": "foodlog", "accent": "food", "icon": "food", "name": "FoodLog",
     "desc": {
       "en": "A calorie and macro tracker that stays out of your way.",
@@ -24,15 +33,6 @@
     "shots": ["/shots/gighunter/jobs-mobile.webp", "/shots/gighunter/chat-mobile.webp"],
     "invite": "/access/?app=gighunter",
     "url": "https://gighunter.onlytools.click", "status": "invite" },
-  { "id": "moneylog", "accent": "money", "icon": "money", "name": "MoneyLog",
-    "desc": {
-      "en": "A personal finance tracker that imports your monobank transactions.",
-      "uk": "Особистий трекер фінансів з імпортом операцій з monobank.",
-      "ru": "Личный трекер финансов с импортом операций из monobank."
-    },
-    "shots": [],
-    "invite": "/access/?app=moneylog",
-    "url": "https://money.onlytools.click", "status": "invite" },
   { "id": "assistant", "accent": "assistant", "icon": "assistant", "name": "Assistant",
     "desc": {
       "en": "A personal AI assistant in your own Telegram bot: reminders by text or voice.",

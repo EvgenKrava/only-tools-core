@@ -34,7 +34,7 @@ Assistant works in a Telegram bot that you own. Write a message or send a voice 
 
 ## Your keys are protected
 
-The AI model is Claude. By default, Assistant uses Claude through Amazon Bedrock. You can also use your own Anthropic API key. We encrypt your bot token and your API key with AWS KMS before we store them. We do not keep your voice messages after we change them to text.
+The AI model is Claude. By default, Assistant uses Claude through Amazon Bedrock. You can also use your own Anthropic API key. We encrypt your bot token and your API key before we store them. We do not keep your voice messages after we change them to text.
 
 ## We're opening access gradually.
 
