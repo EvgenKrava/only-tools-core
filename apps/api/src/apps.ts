@@ -22,13 +22,11 @@ export const APP_INFO: AppInfo[] = [
   { id: 'core', name: 'Only Tools core', costTag: { key: 'Project', value: 'onlytools' }, lambdaPrefix: 'onlytools-' },
   { id: 'carlog', name: 'CarLog', costTag: { key: 'Project', value: 'carlog' }, lambdaPrefix: 'carlog-', userGroup: 'carlog-user', legacyStack: 'CarLogStack',
     started: { table: 'carlog', pk: 'PK', sk: 'SK', prefix: 'CAR#', contains: '#EVENT#' } },
-  { id: 'gighunter', name: 'GigHunter', costTag: { key: 'Project', value: 'gighunter' }, lambdaPrefix: 'gighunter-', userGroup: 'gighunter-user', started: rows('gighunter', 'MATCH#') },
   { id: 'foodlog', name: 'FoodLog', costTag: { key: 'Project', value: 'foodlog' }, lambdaPrefix: 'foodlog-', userGroup: 'foodlog-user', started: rows('foodlog', 'DAY#') },
   { id: 'moneylog', name: 'MoneyLog', costTag: { key: 'Project', value: 'moneylog' }, lambdaPrefix: 'moneylog-', userGroup: 'moneylog-user', started: rows('moneylog', 'TX#') },
-  { id: 'assistant', name: 'Assistant', costTag: { key: 'Project', value: 'assistant' }, lambdaPrefix: 'assistant-', userGroup: 'assistant-user', started: rows('assistant', 'HISTORY') },
 ]
 
-/** Which app a Cost Explorer group belongs to. Keys look like "Project$gighunter" and "aws:cloudformation:stack-name$CarLogStack". */
+/** Which app a Cost Explorer group belongs to. Keys look like "Project$moneylog" and "aws:cloudformation:stack-name$CarLogStack". */
 export function appForCostKeys(projectKey: string, stackKey: string): string {
   const project = projectKey.split('$')[1] ?? ''
   const stack = stackKey.split('$')[1] ?? ''

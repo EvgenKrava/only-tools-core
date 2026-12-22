@@ -7,9 +7,7 @@ const P = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="ro
 const ICON = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
   car: '<path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
-  gig: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   money: '<path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M16 13h2"/>',
-  assistant: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
   food: '<path d="M12 21c-5 0-8-4-8-9 0-3 2-5 4-5 1.5 0 2.5.7 4 .7S14.5 7 16 7c2 0 4 2 4 5 0 5-3 9-8 9z"/><path d="M12 7c0-2 1-4 3-4"/>',
   star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
   business: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
@@ -36,8 +34,6 @@ export const APPS = [
   { id: 'carlog', name: 'CarLog', accent: 'car', text: { en: 'Car service book', uk: 'Сервісна книжка авто', ru: 'Сервисная книжка авто' } },
   { id: 'moneylog', name: 'MoneyLog', accent: 'money', text: { en: 'Spending and budgets', uk: 'Витрати й бюджети', ru: 'Траты и бюджеты' } },
   { id: 'foodlog', name: 'FoodLog', accent: 'food', text: { en: 'Calorie tracker', uk: 'Трекер калорій', ru: 'Трекер калорий' } },
-  { id: 'gighunter', name: 'GigHunter', accent: 'gig', text: { en: 'Freelance job alerts', uk: 'Фриланс-замовлення', ru: 'Фриланс-заказы' } },
-  { id: 'assistant', name: 'Assistant', accent: 'assistant', text: { en: 'AI helper in Telegram', uk: 'AI-помічник у Telegram', ru: 'AI-помощник в Telegram' } },
 ]
 
 /** active: 'home' | 'plus' | a page path such as 'carlog' | null (blog, legal). */

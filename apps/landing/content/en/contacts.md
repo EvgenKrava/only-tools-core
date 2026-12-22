@@ -5,7 +5,7 @@ kind: legal
 ---
 # Contacts
 
-Questions, help with an app, invitations to GigHunter, payments and refunds.
+Questions, help with an app, access to MoneyLog, payments and refunds.
 
 ## Write to us
 

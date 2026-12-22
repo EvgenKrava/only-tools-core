@@ -211,7 +211,7 @@ function page({ lang, path, meta, body, alternates }) {
 ${render(fill(body, lang), lang)}        </article>
         <footer class="page-foot">
           <nav aria-label="${esc(ui.apps)}"><b>${esc(ui.apps)}</b>${APPS.map((a) => link(a.id, a.name)).join('')}</nav>
-          <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog/car-service-history', T[lang]['foot.b1'])}${link('blog/calorie-counting-ukrainian-products', T[lang]['foot.b2'])}${link('blog/freelance-job-alerts-telegram', T[lang]['foot.b3'])}</nav>
+          <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog/car-service-history', T[lang]['foot.b1'])}${link('blog/calorie-counting-ukrainian-products', T[lang]['foot.b2'])}</nav>
           <nav aria-label="${esc(ui.business)}"><b>${esc(ui.business)}</b>${link('chatgpt-plugins', ui.plugins)}</nav>
           <nav aria-label="${esc(ui.legal)}"><b>${esc(ui.legal)}</b>${link('terms', ui.terms)}${link('privacy', ui.privacy)}${link('refunds', ui.refunds)}${link('contacts', ui.contacts)}</nav>
           <p class="ot-caption">© ${new Date().getFullYear()} Only Tools · onlytools.click</p>

@@ -20,7 +20,7 @@ describe('countPeople', () => {
   })
   it('gives zeros to every app nobody opened, and none to core', () => {
     const { byApp, since } = countPeople([], today)
-    expect(Object.keys(byApp).sort()).toEqual(['assistant', 'carlog', 'foodlog', 'gighunter', 'moneylog'])
+    expect(Object.keys(byApp).sort()).toEqual(['carlog', 'foodlog', 'moneylog'])
     expect(byApp.moneylog).toEqual({ came: 0, started: 0, returned: 0, couldReturn: 0 })
     expect(since).toBeNull()
   })

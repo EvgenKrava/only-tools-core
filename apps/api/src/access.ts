@@ -7,7 +7,7 @@ import {
 } from '@aws-sdk/client-dynamodb'
 import { HttpError } from './roles'
 
-export const INVITE_APPS = { gighunter: 'GigHunter', moneylog: 'MoneyLog', assistant: 'Assistant' } as const
+export const INVITE_APPS = { moneylog: 'MoneyLog' } as const
 export type InviteApp = keyof typeof INVITE_APPS
 export const isInviteApp = (a: unknown): a is InviteApp => typeof a === 'string' && Object.hasOwn(INVITE_APPS, a)
 
@@ -112,7 +112,7 @@ export async function listRequests(): Promise<{ requests: AccessRequest[]; total
   const count = (app: string) => Number(totals.find((t) => t.sk!.S === app)?.n?.N ?? 0)
   return {
     requests: reqs.map(toRequest).sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
-    totals: { gighunter: count('gighunter'), moneylog: count('moneylog'), assistant: count('assistant') },
+    totals: { moneylog: count('moneylog') },
   }
 }
 

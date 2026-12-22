@@ -5,7 +5,7 @@ import { Link } from './router'
 import { usd, type Stats } from './snapshot'
 import { APPS, accentOf } from './types'
 
-const STARTED = { carlog: 'startedCarlog', gighunter: 'startedGighunter', foodlog: 'startedFoodlog', moneylog: 'startedMoneylog', assistant: 'startedAssistant' } as const
+const STARTED = { carlog: 'startedCarlog', foodlog: 'startedFoodlog', moneylog: 'startedMoneylog' } as const
 
 /** Everything about one app: its people, load, cost, errors and a link to the app itself. */
 export function AppPage({ id, stats: { snap, error } }: { id: string | null; stats: Stats }) {
