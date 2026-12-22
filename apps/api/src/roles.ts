@@ -1,4 +1,4 @@
-export const APPS = ['carlog', 'gighunter', 'foodlog'] as const
+export const APPS = ['carlog', 'gighunter', 'foodlog', 'moneylog', 'assistant'] as const
 export type AppId = (typeof APPS)[number]
 export const PLATFORM_ADMIN = 'platform-admin'
 export const ROLES: string[] = [PLATFORM_ADMIN, ...APPS.flatMap((a) => [`${a}-user`, `${a}-admin`])]

@@ -8,7 +8,7 @@ kind: app
 
 MoneyLog імпортує ваші операції з monobank, кладе кожну покупку в категорію і показує, як ваш місяць виглядає порівняно з бюджетом.
 
-**[Попросити запрошення](mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite)** **[Як це працює](#how)**
+**[Хочу доступ](/access/?app=moneylog)** **[Як це працює](#how)**
 
 ## Що ви отримуєте
 
@@ -32,4 +32,4 @@ MoneyLog лише читає виписку. Особистий токен monob
 
 ## Ми відкриваємо доступ поступово.
 
-**[Попросити запрошення](mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite)**
+**[Хочу доступ](/access/?app=moneylog)**

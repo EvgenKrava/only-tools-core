@@ -8,7 +8,7 @@ kind: app
 
 MoneyLog imports your monobank transactions, puts every purchase into a category and shows how your month compares with your budget.
 
-**[Request an invite](mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite)** **[How it works](#how)**
+**[Request access](/access/?app=moneylog)** **[How it works](#how)**
 
 ## What you get
 
@@ -32,4 +32,4 @@ MoneyLog reads your statement only. A monobank personal token cannot make paymen
 
 ## We're opening access gradually.
 
-**[Request an invite](mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite)**
+**[Request access](/access/?app=moneylog)**

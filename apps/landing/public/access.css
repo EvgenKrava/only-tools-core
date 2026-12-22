@@ -1,0 +1,20 @@
+/* "Request access" page (/access/). Built on only-tools.css tokens. */
+.access { max-width: 560px; width: 100%; box-sizing: border-box; }
+.picks { border: 0; margin: 0; padding: 0; min-width: 0; }
+.picks legend { padding: 0; margin-bottom: 8px; }
+#picks { display: flex; flex-direction: column; gap: 8px; }
+.pick { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--ot-r-md); border: 2px solid var(--ot-line); cursor: pointer; }
+.pick:has(input:checked) { border-color: var(--ot-accent); background: var(--ot-accent-soft); }
+.pick:has(input:focus-visible) { box-shadow: var(--ot-focus); }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.pick b { font-weight: 900; }
+.pick small { font-size: var(--ot-t-xs); font-weight: 700; color: var(--ot-ink-2); }
+.has, .done { display: flex; flex-direction: column; gap: var(--ot-s-3); }
+.has[hidden], #form[hidden], .done[hidden], #fields[hidden] { display: none; }
+.done { outline: none; }
+.done .ot-icon { width: 40px; height: 40px; padding: 8px; box-sizing: border-box; border-radius: 50%; background: var(--ot-good); color: #fff; }
+.err { margin: 0; color: var(--ot-bad); font-weight: 700; }
+.err a, #legal a { color: inherit; font-weight: 800; }
+/* Only bots see and fill this in. */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

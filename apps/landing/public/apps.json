@@ -22,7 +22,7 @@
       "ru": "Радар фриланс-заказов с уведомлениями в Telegram."
     },
     "shots": ["/shots/gighunter/jobs-mobile.webp", "/shots/gighunter/chat-mobile.webp"],
-    "invite": "mailto:oldfromkb@gmail.com?subject=GigHunter%20invite",
+    "invite": "/access/?app=gighunter",
     "url": "https://gighunter.onlytools.click", "status": "invite" },
   { "id": "moneylog", "accent": "money", "icon": "money", "name": "MoneyLog",
     "desc": {
@@ -31,7 +31,7 @@
       "ru": "Личный трекер финансов с импортом операций из monobank."
     },
     "shots": [],
-    "invite": "mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite",
+    "invite": "/access/?app=moneylog",
     "url": "https://money.onlytools.click", "status": "invite" },
   { "id": "assistant", "accent": "assistant", "icon": "assistant", "name": "Assistant",
     "desc": {
@@ -40,6 +40,6 @@
       "ru": "Личный AI-ассистент в вашем собственном Telegram-боте: напоминания текстом или голосом."
     },
     "shots": [],
-    "invite": "mailto:oldfromkb@gmail.com?subject=Assistant%20invite",
+    "invite": "/access/?app=assistant",
     "url": "https://assistant.onlytools.click", "status": "invite" }
 ]

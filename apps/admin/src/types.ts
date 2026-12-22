@@ -13,4 +13,6 @@ export const APPS = [
   { id: 'carlog', name: 'CarLog', accent: 'car' },
   { id: 'gighunter', name: 'GigHunter', accent: 'gig' },
   { id: 'foodlog', name: 'FoodLog', accent: 'food' },
+  { id: 'moneylog', name: 'MoneyLog', accent: 'money' },
+  { id: 'assistant', name: 'Assistant', accent: 'assistant' },
 ] as const

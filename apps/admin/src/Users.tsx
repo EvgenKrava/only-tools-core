@@ -3,6 +3,7 @@ import { api, type SessionUser } from './auth'
 import { Icon } from './icons'
 import { APPS, type User } from './types'
 import { LOCALE, useT } from './i18n'
+import { AccessRequests } from './AccessRequests'
 
 const appOf = (g: string) => APPS.find((a) => g.startsWith(`${a.id}-`))
 
@@ -46,6 +47,7 @@ export function Users({ me }: { me: SessionUser }) {
         <button className="ot-btn ot-btn--sm" onClick={() => setInviting(true)}><Icon name="plus" />{t('invite')}</button>
       </header>
       <div className="ot-content">
+        <AccessRequests onApproved={() => load(search.trim())} />
         <label className="ot-search">
           <Icon name="search" />
           <input className="ot-input" placeholder={t('searchEmail')} value={search} onChange={(e) => setSearch(e.target.value)} />

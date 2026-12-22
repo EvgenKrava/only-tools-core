@@ -44,3 +44,8 @@ button.ot-row { appearance: none; border: 0; width: 100%; text-align: left; font
 }
 /* phone tab bar: a long label ("Plus & donations") breaks into two lines instead of running into its neighbours */
 @container ot-shell (max-width: 639px) { .ot-nav__item { white-space: normal; text-align: center; overflow-wrap: anywhere; } }
+/* access requests on the Users tab */
+.request { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--ot-line); min-width: 0; }
+.request__email, .request__note, .request--done { overflow-wrap: anywhere; }
+.request__note { white-space: pre-wrap; }
+.request--done { align-items: flex-start; font-weight: 700; }
