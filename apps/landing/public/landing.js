@@ -50,6 +50,13 @@ const T = {
     'how.2.t': 'Add it to your home screen', 'how.2.d': 'Open the app in your phone\'s browser and tap "Add to Home Screen". No app store.',
     'how.3.t': 'Use it like a native app', 'how.3.d': 'Full screen, light and dark theme, three languages.',
     'guest.cta': 'Create a free account',
+    'biz.kicker': 'For business', 'biz.title': 'We connect your business to ChatGPT',
+    'biz.text': 'If your business runs on the web, we can build a ChatGPT plugin for it: a shop, a booking service, a SaaS product. Your customers ask in the chat, and ChatGPT works with your service.',
+    'biz.1.t': 'We choose what to connect', 'biz.1.d': 'Product search, booking, order status: the actions that are useful to your customers.',
+    'biz.2.t': 'We build it securely', 'biz.2.d': 'Customer sign-in, access rights and data protection. ChatGPT gets only the actions you allow.',
+    'biz.3.t': 'We take it through review', 'biz.3.d': 'We test it on real requests, prepare the submission to OpenAI and maintain the plugin after launch. OpenAI makes the final decision on listing.',
+    'biz.cta': 'Discuss your plugin', 'biz.subject': 'ChatGPT plugin',
+    'biz.note': 'Send us a link to your site and a few words about what customers should be able to do.',
     'plusT.title': 'Free stays free',
     'plusT.text': 'Every app works without paying. Only Tools Plus lifts the daily limits in all of them at once and keeps the project going.',
     'plusT.cta': 'See Plus', 'plusT.coffee': 'or just say thanks with a donation',
@@ -101,6 +108,13 @@ const T = {
     'how.2.t': 'Додайте на головний екран', 'how.2.d': 'Відкрийте застосунок у браузері телефона й натисніть «На початковий екран». Без магазину застосунків.',
     'how.3.t': 'Користуйтеся як звичайним застосунком', 'how.3.d': 'На весь екран, світла й темна теми, три мови.',
     'guest.cta': 'Створити безкоштовний акаунт',
+    'biz.kicker': 'Для бізнесу', 'biz.title': 'Підключимо ваш бізнес до ChatGPT',
+    'biz.text': 'Якщо ваш бізнес працює в інтернеті, ми можемо зробити для нього плагін ChatGPT: для магазину, сервісу запису чи SaaS-продукту. Клієнт пише в чаті, а ChatGPT працює з вашим сервісом.',
+    'biz.1.t': 'Оберемо, що підключати', 'biz.1.d': 'Пошук товарів, запис, статус замовлення: дії, корисні вашим клієнтам.',
+    'biz.2.t': 'Зробимо безпечно', 'biz.2.d': 'Вхід для клієнтів, права доступу й захист даних. ChatGPT отримує лише ті дії, які ви дозволите.',
+    'biz.3.t': 'Проведемо через перевірку', 'biz.3.d': 'Перевіримо на реальних запитах, підготуємо подання до OpenAI та підтримуватимемо плагін після запуску. Остаточне рішення про публікацію ухвалює OpenAI.',
+    'biz.cta': 'Обговорити плагін', 'biz.subject': 'Плагін ChatGPT',
+    'biz.note': 'Надішліть посилання на свій сайт і кілька слів про те, що мають могти клієнти.',
     'plusT.title': 'Безкоштовне лишається безкоштовним',
     'plusT.text': 'Усі застосунки працюють без оплати. Only Tools Plus знімає денні ліміти одразу в усіх і допомагає проєкту жити.',
     'plusT.cta': 'Дізнатися про Plus', 'plusT.coffee': 'або просто подякувати донатом',
@@ -152,6 +166,13 @@ const T = {
     'how.2.t': 'Добавьте на главный экран', 'how.2.d': 'Откройте приложение в браузере телефона и нажмите «На экран „Домой“». Без магазина приложений.',
     'how.3.t': 'Пользуйтесь как обычным приложением', 'how.3.d': 'На весь экран, светлая и тёмная темы, три языка.',
     'guest.cta': 'Создать бесплатный аккаунт',
+    'biz.kicker': 'Для бизнеса', 'biz.title': 'Подключим ваш бизнес к ChatGPT',
+    'biz.text': 'Если ваш бизнес работает в интернете, мы можем сделать для него плагин ChatGPT: для магазина, сервиса записи или SaaS-продукта. Клиент пишет в чате, а ChatGPT работает с вашим сервисом.',
+    'biz.1.t': 'Выберем, что подключать', 'biz.1.d': 'Поиск товаров, запись, статус заказа: действия, полезные вашим клиентам.',
+    'biz.2.t': 'Сделаем безопасно', 'biz.2.d': 'Вход для клиентов, права доступа и защита данных. ChatGPT получает только те действия, которые вы разрешите.',
+    'biz.3.t': 'Проведём через проверку', 'biz.3.d': 'Проверим на реальных запросах, подготовим заявку в OpenAI и будем поддерживать плагин после запуска. Окончательное решение о публикации принимает OpenAI.',
+    'biz.cta': 'Обсудить плагин', 'biz.subject': 'Плагин ChatGPT',
+    'biz.note': 'Пришлите ссылку на свой сайт и пару слов о том, что должны уметь клиенты.',
     'plusT.title': 'Бесплатное остаётся бесплатным',
     'plusT.text': 'Все приложения работают без оплаты. Only Tools Plus снимает дневные лимиты сразу во всех и помогает проекту жить.',
     'plusT.cta': 'Узнать про Plus', 'plusT.coffee': 'или просто сказать спасибо донатом',
@@ -206,6 +227,7 @@ function render() {
   document.documentElement.lang = lang
   document.title = t('meta.title')
   document.querySelector('meta[name="description"]').content = t('meta.desc')
+  $('biz-cta')?.setAttribute('href', `mailto:oldfromkb@gmail.com?subject=${encodeURIComponent(t('biz.subject'))}`)
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t) })
   // App links in the shared nav go to the app pages in the chosen language.
   document.querySelectorAll('.ot-nav__app').forEach((a) => { a.href = `${pre}/${a.dataset.id}` })
@@ -269,5 +291,7 @@ $('lang').addEventListener('click', (e) => {
 render()
 // The nav's "Account" item links to /#account; signed out, send it to the sign-in step instead.
 if (location.hash === '#account' && !user) $('how').scrollIntoView()
+// /#business is the link to send to clients; the app list above it renders late, so scroll again.
+if (location.hash === '#business') $('business')?.scrollIntoView()
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {})
