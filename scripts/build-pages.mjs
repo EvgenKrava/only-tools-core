@@ -5,13 +5,16 @@
 //
 // Markdown subset: frontmatter (title, description, app, kind, image), # / ## / ### headings, paragraphs,
 // "- " and "1. " lists, **bold**, [links](/path). A paragraph made only of ![caption](/shots/x.webp)
-// lines becomes a screenshot gallery (one image = a single wide shot). Frontmatter `image` is og:image. A paragraph made only of **[label](url)** items
+// lines becomes a screenshot gallery (one image = a single wide shot). Frontmatter `service` (its name) adds
+// schema.org Service data for search engines. Frontmatter `image` is og:image. A paragraph made only of **[label](url)** items
 // becomes a row of buttons. A list whose items all start with **bold** becomes feature cards.
 // Internal links ("/carlog") point to the same language version of that page.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { PAYMENTS, siteNav, withSiteNav } from './site-nav.mjs'
+import { shotSrc } from '../apps/landing/public/i18n.js'
+import { T } from '../apps/landing/public/copy.js'
+import { APPS, NAV_SCRIPT, PAYMENTS, siteNav, withSiteNav } from './site-nav.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CONTENT = join(ROOT, 'apps/landing/content')
@@ -32,12 +35,10 @@ const fill = (md, lang) => md.replace(/\{\{(\w+)\}\}/g, (_, k) => {
 })
 
 const UI = {
-  en: { apps: 'Apps', blog: 'Blog', legal: 'Legal', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refund policy', contacts: 'Contacts', home: 'Only Tools', language: 'Language' },
-  uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', home: 'Only Tools', language: 'Мова' },
-  ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', home: 'Only Tools', language: 'Язык' },
+  en: { apps: 'Apps', blog: 'Blog', legal: 'Legal', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refund policy', contacts: 'Contacts', business: 'For business', plugins: 'ChatGPT plugins', home: 'Only Tools' },
+  uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', business: 'Для бізнесу', plugins: 'Плагіни ChatGPT', home: 'Only Tools' },
+  ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', business: 'Для бизнеса', plugins: 'Плагины ChatGPT', home: 'Only Tools' },
 }
-const LANG_LABEL = { en: 'EN', uk: 'UA', ru: 'RU' }
-const APP_PAGES = ['carlog', 'foodlog', 'gighunter', 'moneylog', 'assistant']
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
@@ -61,7 +62,16 @@ function parse(file) {
   return { meta, body: m[2] }
 }
 
+/** Screenshots are per language (/shots/<app>/<lang>/…); a missing one fails the build. */
+const shot = (src, lang) => {
+  const p = shotSrc(src, lang)
+  if (!existsSync(join(ROOT, 'apps/landing/public', p))) throw new Error(`missing screenshot ${p}`)
+  return p
+}
+
 const localHref = (href, lang) =>
+  // The request form is one page too; it takes the language from the link.
+  href.startsWith('/access/') ? `${href}&lang=${lang}` :
   // The home page "/" is one page for every language (it switches in place), so it keeps no prefix.
   href.startsWith('/') && href !== '/' && !href.startsWith('//') && !/\.\w+$/.test(href) ? `${PREFIX[lang]}${href}` : href
 
@@ -110,7 +120,7 @@ function render(md, lang) {
         // The first gallery on a page is near the top: load it right away; the rest wait for the scroll.
         const load = firstGallery && n < 3 ? 'eager' : 'lazy'
         const size = wide ? 'width="1600" height="1000"' : 'width="780" height="1328"'
-        return `<figure class="shot${wide ? ' shot--wide' : ''}"><img src="${esc(src)}" alt="${esc(alt)}" ${size} loading="${load}" decoding="async">${alt ? `<figcaption>${inline(alt, lang)}</figcaption>` : ''}</figure>`
+        return `<figure class="shot${wide ? ' shot--wide' : ''}"><img src="${esc(shot(src, lang))}" alt="${esc(alt)}" ${size} loading="${load}" decoding="async">${alt ? `<figcaption>${inline(alt, lang)}</figcaption>` : ''}</figure>`
       })
       html += `<div class="shots${shots.length === 1 ? ' shots--one' : ''}">${figs.join('')}</div>\n`
       firstGallery = false
@@ -128,21 +138,43 @@ function render(md, lang) {
   return html
 }
 
+/** schema.org description of a service page; "<" is escaped so the text cannot close the script tag. */
+const serviceData = ({ url, meta }) => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: meta.service,
+  serviceType: meta.service,
+  description: meta.description,
+  url,
+  provider: { '@type': 'Organization', name: 'Only Tools', url: `${SITE}/`, email: BUSINESS.email },
+}).replace(/</g, '\\u003c')
+
+// Opens the page in the visitor's language. A language chosen in the account (the ot_lang cookie) wins on
+// every page. Without one the browser language decides, but only on the unprefixed (x-default) URL: a /uk/ or
+// /ru/ link opens as it is, so shared links work and Google can index every version.
+const langRedirect = (lang, path, alternates) => `<script>
+    (function () {
+      var urls = ${JSON.stringify(Object.fromEntries(alternates.map((l) => [l, `${PREFIX[l]}/${path}`])))}
+      var want = (document.cookie.match(/(?:^|;\\s*)ot_lang=(en|uk|ru)/) || [])[1]${lang === 'en' ? `
+        || (navigator.languages || [navigator.language]).map(function (l) { return String(l).toLowerCase().slice(0, 2) })
+          .filter(function (l) { return /^(en|uk|ru)$/.test(l) })[0]` : ''}
+      if (want && want !== '${lang}' && urls[want]) location.replace(urls[want] + location.search + location.hash)
+    })()
+  </script>`
+
 function page({ lang, path, meta, body, alternates }) {
   const ui = UI[lang]
   const url = `${SITE}${PREFIX[lang]}/${path}`
   const app = meta.app || 'hub'
   const hreflang = LANGS.filter((l) => alternates.includes(l))
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${PREFIX[l]}/${path}">`).join('\n  ')
-  const switcher = LANGS.filter((l) => alternates.includes(l)).map((l) =>
-    `<a href="${PREFIX[l]}/${path}" lang="${l}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_LABEL[l]}</a>`).join('')
-  const home = '/'
   const link = (p, label) => `<a href="${PREFIX[lang]}/${p}">${esc(label)}</a>`
   return `<!doctype html>
 <html lang="${lang}" data-app="${esc(app)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  ${langRedirect(lang, path, alternates)}
   <title>${esc(meta.title)}</title>
   <meta name="description" content="${esc(meta.description)}">
   <link rel="canonical" href="${url}">
@@ -151,7 +183,7 @@ function page({ lang, path, meta, body, alternates }) {
   <meta property="og:type" content="${meta.kind === 'post' ? 'article' : 'website'}">
   <meta property="og:title" content="${esc(meta.title)}">
   <meta property="og:description" content="${esc(meta.description)}">
-  <meta property="og:url" content="${url}">${meta.image ? `\n  <meta property="og:image" content="${SITE}${esc(meta.image)}">\n  <meta name="twitter:card" content="summary_large_image">` : ''}
+  <meta property="og:url" content="${url}">${meta.image ? `\n  <meta property="og:image" content="${SITE}${esc(shot(meta.image, lang))}">\n  <meta name="twitter:card" content="summary_large_image">` : ''}
   <meta property="og:site_name" content="Only Tools">
   <meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17141f" media="(prefers-color-scheme: dark)">
@@ -159,7 +191,7 @@ function page({ lang, path, meta, body, alternates }) {
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Only Tools">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="manifest" href="/manifest.webmanifest">${meta.service ? `\n  <script type="application/ld+json">${serviceData({ url, meta })}</script>` : ''}
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,18 +204,15 @@ function page({ lang, path, meta, body, alternates }) {
 <body class="ot-root page page--${esc(meta.kind || 'page')}">
 <div class="ot-shell">
   <div class="ot-layout">
-    ${siteNav(lang, APP_PAGES.includes(path) ? path : null)}
+    ${siteNav(lang, path)}
     <main class="ot-main">
-      <header class="ot-header">
-        <a class="ot-brand" href="${home}"><span class="ot-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Only Tools</a>
-        <div class="top-actions"><nav class="ot-segment page-lang" aria-label="${esc(ui.language)}">${switcher}</nav></div>
-      </header>
       <div class="ot-content">
         <article class="page-body">
 ${render(fill(body, lang), lang)}        </article>
         <footer class="page-foot">
-          <nav aria-label="${esc(ui.apps)}"><b>${esc(ui.apps)}</b>${link('carlog', 'CarLog')}${link('foodlog', 'FoodLog')}${link('gighunter', 'GigHunter')}${link('moneylog', 'MoneyLog')}${link('assistant', 'Assistant')}</nav>
-          <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog/car-service-history', 'CarLog')}${link('blog/calorie-counting-ukrainian-products', 'FoodLog')}${link('blog/freelance-job-alerts-telegram', 'GigHunter')}</nav>
+          <nav aria-label="${esc(ui.apps)}"><b>${esc(ui.apps)}</b>${APPS.map((a) => link(a.id, a.name)).join('')}</nav>
+          <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog/car-service-history', T[lang]['foot.b1'])}${link('blog/calorie-counting-ukrainian-products', T[lang]['foot.b2'])}${link('blog/freelance-job-alerts-telegram', T[lang]['foot.b3'])}</nav>
+          <nav aria-label="${esc(ui.business)}"><b>${esc(ui.business)}</b>${link('chatgpt-plugins', ui.plugins)}</nav>
           <nav aria-label="${esc(ui.legal)}"><b>${esc(ui.legal)}</b>${link('terms', ui.terms)}${link('privacy', ui.privacy)}${link('refunds', ui.refunds)}${link('contacts', ui.contacts)}</nav>
           <p class="ot-caption">© ${new Date().getFullYear()} Only Tools · onlytools.click</p>
         </footer>
@@ -191,14 +220,7 @@ ${render(fill(body, lang), lang)}        </article>
     </main>
   </div>
 </div>
-  <script>
-    // Remember the language picked here for every Only Tools app (same cookie the apps read).
-    document.querySelectorAll('[data-lang]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        document.cookie = 'ot_lang=' + a.dataset.lang + '; path=/; max-age=31536000; samesite=lax' + (location.hostname.endsWith('onlytools.click') ? '; domain=onlytools.click' : '')
-      })
-    })
-  </script>
+${NAV_SCRIPT}
 </body>
 </html>
 `
@@ -215,8 +237,17 @@ for (const lang of LANGS) {
   }
 }
 
-// The hand-written home page and /plus/ get the same shared nav as the generated pages.
-for (const [file, active] of [['index.html', 'home'], [join('plus', 'index.html'), 'plus']]) {
+// The home page's texts live in copy.js: the English ones go into the HTML, so it reads well before the script runs.
+const homeFile = join(OUT, 'index.html')
+if (existsSync(homeFile)) {
+  writeFileSync(homeFile, readFileSync(homeFile, 'utf8').replace(/(<(\w+)\b[^>]*\sdata-t="([^"]+)"[^>]*>)(?=<\/\2>)/g, (tag, _all, _name, key) => {
+    if (!T.en[key]) throw new Error(`copy.js has no text ${key}`)
+    return tag + esc(T.en[key])
+  }))
+}
+
+// The hand-written home page, /plus/ and /access/ get the same shared nav as the generated pages.
+for (const [file, active] of [['index.html', 'home'], [join('plus', 'index.html'), 'plus'], [join('access', 'index.html'), null]]) {
   const f = join(OUT, file)
   if (existsSync(f)) writeFileSync(f, withSiteNav(readFileSync(f, 'utf8'), active))
 }

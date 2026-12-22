@@ -1,5 +1,7 @@
 import type { APIGatewayProxyEventV2WithJWTAuthorizer, APIGatewayProxyResultV2 } from 'aws-lambda'
 import * as cognito from './cognito'
+import { deleteRequest, getRequest, isInviteApp, listRequests } from './access'
+import { approve } from './approve'
 import { buildSnapshot, loadSnapshot, saveSnapshot } from './stats'
 import { alarms, recentErrors } from './errors'
 import { APPS, PLATFORM_ADMIN, ROLES, HttpError, assertCanChange, isRole, parseGroups } from './roles'
@@ -58,6 +60,15 @@ async function route(event: Event): Promise<APIGatewayProxyResultV2> {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new HttpError(400, 'Enter a valid email.')
     const username = await cognito.invite(email, groups)
     return json(201, await cognito.getUser(username))
+  }
+
+  if (method === 'GET' && path === '/access') return json(200, await listRequests())
+  if (method === 'POST' && (path === '/access/approve' || path === '/access/decline')) {
+    const email = String(body.email ?? '')
+    if (!isInviteApp(body.app) || !email) throw new HttpError(400, 'Unknown request')
+    if (path === '/access/approve') return json(200, await approve(await getRequest(body.app, email)))
+    await deleteRequest(body.app, email)
+    return json(200, { ok: true })
   }
 
   const m = path.match(/^\/users\/([^/]+)(?:\/(groups)\/([^/]+)|\/(enable|disable|signout))?$/)

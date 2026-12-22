@@ -9,7 +9,7 @@ image: /shots/gighunter/og.jpg
 
 GigHunter checks freelance platforms as often as every 15 minutes, filters out the noise and sends only matching jobs to your Telegram.
 
-**[Request an invite](mailto:oldfromkb@gmail.com?subject=GigHunter%20invite)** **[How it works](#how)**
+**[Request access](/access/?app=gighunter)** **[How it works](#how)**
 
 ![A matching gig arrives in Telegram with its score](/shots/gighunter/telegram-mobile.webp)
 ![Found gigs, scored against your profile](/shots/gighunter/jobs-mobile.webp)
@@ -41,4 +41,4 @@ Freelancer.com and Freelancehunt today. Upwork is planned.
 
 ## We're opening access gradually.
 
-**[Request an invite](mailto:oldfromkb@gmail.com?subject=GigHunter%20invite)**
+**[Request access](/access/?app=gighunter)**
