@@ -1,7 +1,5 @@
 /* Public content pages (app pages, blog, legal) built by scripts/build-pages.mjs. They use the
    same shell as the home page (only-tools.css + landing.css); this file styles the article. */
-.page-lang a { display: inline-block; text-decoration: none; color: var(--ot-mut); font: 800 var(--ot-t-sm)/1 var(--ot-font); padding: 7px 10px; border-radius: var(--ot-r-pill); }
-.page-lang a[aria-current] { background: var(--ot-surface); color: var(--ot-ink); box-shadow: var(--ot-shadow-sm); }
 .page-body {
   max-width: 760px; width: 100%; box-sizing: border-box;
   display: flex; flex-direction: column; gap: var(--ot-s-3); color: var(--ot-ink-2); font-weight: 600; line-height: 1.6;

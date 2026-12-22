@@ -12,6 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { shotSrc } from '../apps/landing/public/i18n.js'
 import { PAYMENTS, siteNav, withSiteNav } from './site-nav.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -33,11 +34,10 @@ const fill = (md, lang) => md.replace(/\{\{(\w+)\}\}/g, (_, k) => {
 })
 
 const UI = {
-  en: { apps: 'Apps', blog: 'Blog', legal: 'Legal', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refund policy', contacts: 'Contacts', business: 'For business', plugins: 'ChatGPT plugins', home: 'Only Tools', language: 'Language' },
-  uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', business: 'Для бізнесу', plugins: 'Плагіни ChatGPT', home: 'Only Tools', language: 'Мова' },
-  ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', business: 'Для бизнеса', plugins: 'Плагины ChatGPT', home: 'Only Tools', language: 'Язык' },
+  en: { apps: 'Apps', blog: 'Blog', legal: 'Legal', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refund policy', contacts: 'Contacts', business: 'For business', plugins: 'ChatGPT plugins', home: 'Only Tools' },
+  uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', business: 'Для бізнесу', plugins: 'Плагіни ChatGPT', home: 'Only Tools' },
+  ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', business: 'Для бизнеса', plugins: 'Плагины ChatGPT', home: 'Only Tools' },
 }
-const LANG_LABEL = { en: 'EN', uk: 'UA', ru: 'RU' }
 const APP_PAGES = ['carlog', 'foodlog', 'gighunter', 'moneylog', 'assistant']
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -60,6 +60,13 @@ function parse(file) {
   for (const k of ['title', 'description']) if (!meta[k]) throw new Error(`${file}: no ${k}`)
   if (/ПРОВЕРИТЬ/.test(raw)) throw new Error(`${file}: unresolved [ПРОВЕРИТЬ]`)
   return { meta, body: m[2] }
+}
+
+/** Screenshots are per language (/shots/<app>/<lang>/…); a missing one fails the build. */
+const shot = (src, lang) => {
+  const p = shotSrc(src, lang)
+  if (!existsSync(join(ROOT, 'apps/landing/public', p))) throw new Error(`missing screenshot ${p}`)
+  return p
 }
 
 const localHref = (href, lang) =>
@@ -111,7 +118,7 @@ function render(md, lang) {
         // The first gallery on a page is near the top: load it right away; the rest wait for the scroll.
         const load = firstGallery && n < 3 ? 'eager' : 'lazy'
         const size = wide ? 'width="1600" height="1000"' : 'width="780" height="1328"'
-        return `<figure class="shot${wide ? ' shot--wide' : ''}"><img src="${esc(src)}" alt="${esc(alt)}" ${size} loading="${load}" decoding="async">${alt ? `<figcaption>${inline(alt, lang)}</figcaption>` : ''}</figure>`
+        return `<figure class="shot${wide ? ' shot--wide' : ''}"><img src="${esc(shot(src, lang))}" alt="${esc(alt)}" ${size} loading="${load}" decoding="async">${alt ? `<figcaption>${inline(alt, lang)}</figcaption>` : ''}</figure>`
       })
       html += `<div class="shots${shots.length === 1 ? ' shots--one' : ''}">${figs.join('')}</div>\n`
       firstGallery = false
@@ -140,14 +147,25 @@ const serviceData = ({ url, meta }) => JSON.stringify({
   provider: { '@type': 'Organization', name: 'Only Tools', url: `${SITE}/`, email: BUSINESS.email },
 }).replace(/</g, '\\u003c')
 
+// Opens the page in the visitor's language. A language chosen in the account (the ot_lang cookie) wins on
+// every page. Without one the browser language decides, but only on the unprefixed (x-default) URL: a /uk/ or
+// /ru/ link opens as it is, so shared links work and Google can index every version.
+const langRedirect = (lang, path, alternates) => `<script>
+    (function () {
+      var urls = ${JSON.stringify(Object.fromEntries(alternates.map((l) => [l, `${PREFIX[l]}/${path}`])))}
+      var want = (document.cookie.match(/(?:^|;\\s*)ot_lang=(en|uk|ru)/) || [])[1]${lang === 'en' ? `
+        || (navigator.languages || [navigator.language]).map(function (l) { return String(l).toLowerCase().slice(0, 2) })
+          .filter(function (l) { return /^(en|uk|ru)$/.test(l) })[0]` : ''}
+      if (want && want !== '${lang}' && urls[want]) location.replace(urls[want] + location.search + location.hash)
+    })()
+  </script>`
+
 function page({ lang, path, meta, body, alternates }) {
   const ui = UI[lang]
   const url = `${SITE}${PREFIX[lang]}/${path}`
   const app = meta.app || 'hub'
   const hreflang = LANGS.filter((l) => alternates.includes(l))
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${PREFIX[l]}/${path}">`).join('\n  ')
-  const switcher = LANGS.filter((l) => alternates.includes(l)).map((l) =>
-    `<a href="${PREFIX[l]}/${path}" lang="${l}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_LABEL[l]}</a>`).join('')
   const home = '/'
   const link = (p, label) => `<a href="${PREFIX[lang]}/${p}">${esc(label)}</a>`
   return `<!doctype html>
@@ -155,6 +173,7 @@ function page({ lang, path, meta, body, alternates }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  ${langRedirect(lang, path, alternates)}
   <title>${esc(meta.title)}</title>
   <meta name="description" content="${esc(meta.description)}">
   <link rel="canonical" href="${url}">
@@ -163,7 +182,7 @@ function page({ lang, path, meta, body, alternates }) {
   <meta property="og:type" content="${meta.kind === 'post' ? 'article' : 'website'}">
   <meta property="og:title" content="${esc(meta.title)}">
   <meta property="og:description" content="${esc(meta.description)}">
-  <meta property="og:url" content="${url}">${meta.image ? `\n  <meta property="og:image" content="${SITE}${esc(meta.image)}">\n  <meta name="twitter:card" content="summary_large_image">` : ''}
+  <meta property="og:url" content="${url}">${meta.image ? `\n  <meta property="og:image" content="${SITE}${esc(shot(meta.image, lang))}">\n  <meta name="twitter:card" content="summary_large_image">` : ''}
   <meta property="og:site_name" content="Only Tools">
   <meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17141f" media="(prefers-color-scheme: dark)">
@@ -188,7 +207,6 @@ function page({ lang, path, meta, body, alternates }) {
     <main class="ot-main">
       <header class="ot-header">
         <a class="ot-brand" href="${home}"><span class="ot-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Only Tools</a>
-        <div class="top-actions"><nav class="ot-segment page-lang" aria-label="${esc(ui.language)}">${switcher}</nav></div>
       </header>
       <div class="ot-content">
         <article class="page-body">
@@ -204,14 +222,6 @@ ${render(fill(body, lang), lang)}        </article>
     </main>
   </div>
 </div>
-  <script>
-    // Remember the language picked here for every Only Tools app (same cookie the apps read).
-    document.querySelectorAll('[data-lang]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        document.cookie = 'ot_lang=' + a.dataset.lang + '; path=/; max-age=31536000; samesite=lax' + (location.hostname.endsWith('onlytools.click') ? '; domain=onlytools.click' : '')
-      })
-    })
-  </script>
 </body>
 </html>
 `
