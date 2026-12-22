@@ -13,7 +13,7 @@ const AT = '2026-12-12T10:00:00.000Z'
 const T = {
   en: {
     cars: ['Family RAV4', 'Work Octavia', 'City Leaf'],
-    service: 'Service 8: oil and filters', notes: 'Garage on Main Street. Next service in 6,000 mi.',
+    service: 'Service 8: oil and filters', notes: 'Garage on Main Street. Next service in 10,000 km.',
     works: [['Engine oil change', 'Toyota 0W-20 oil, 4 l', 'Oil filter'], ['Air filter replacement', 'Air filter'], ['Cabin filter replacement', 'Carbon cabin filter'], ['Suspension check']],
     titles: ['Winter tires fitted', 'Front brake pads and discs', 'Service 7: oil and filter', 'Yearly inspection', 'Battery replacement'],
     reminders: ['Brake fluid change', 'Car insurance', 'Switch to summer tires', 'Timing belt check'],
