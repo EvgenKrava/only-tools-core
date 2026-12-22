@@ -11,13 +11,13 @@ type Tab = 'overview' | 'users' | 'billing' | 'errors' | 'settings'
 
 export function App() {
   const [me, setMe] = useState<SessionUser | null | undefined>(undefined)
-  const [tab, setTab] = useState<Tab>('overview')
+  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(location.search).get('tab') === 'users' ? 'users' : 'overview'))
   const { t } = useT()
 
   useEffect(() => {
     auth.then(async (a) => {
       const u = await a.currentUser()
-      if (!u) return a.signIn(location.pathname)
+      if (!u) return a.signIn(location.pathname + location.search)
       setMe(u)
     }).catch(() => setMe(null))
   }, [])

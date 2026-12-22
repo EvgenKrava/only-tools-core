@@ -63,6 +63,12 @@ export async function getUser(username: string): Promise<User> {
   return toUser(u)
 }
 
+/** Every account with this exact email (one person can have an email and a separate Google account). */
+export async function findByEmail(email: string): Promise<User[]> {
+  const out = await client.send(new ListUsersCommand({ UserPoolId: POOL(), Filter: `email = "${email.replace(/["\\]/g, '')}"`, Limit: 10 }))
+  return Promise.all((out.Users ?? []).map(toUser))
+}
+
 export const addToGroup = (username: string, group: string) =>
   client.send(new AdminAddUserToGroupCommand({ UserPoolId: POOL(), Username: username, GroupName: group }))
 export const removeFromGroup = (username: string, group: string) =>

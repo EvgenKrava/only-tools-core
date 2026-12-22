@@ -13,6 +13,7 @@ This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}
 
 - **Account:** email address, name if you give it, and the sign-in method (password or Google). Passwords are stored by Amazon Cognito as salted hashes; we never see them.
 - **What you enter in the apps:** cars, service records, reminders, receipts and photos in CarLog; food entries, products, dishes, targets, height, weight and age in FoodLog; your profile, settings, Telegram bot token and Claude API key in GigHunter; your monobank personal token (stored encrypted with AWS KMS), accounts, transactions, categories, rules and budgets in MoneyLog; your Telegram bot token and, if you add it, your Anthropic API key (both stored encrypted with AWS KMS), your messages, reminders, reminder settings and the facts you ask it to remember in Assistant.
+- **Access requests:** the email, the app, your language and the note you leave in the "Request access" form. To stop spam we also count requests per network address; the address itself is stored only as a hash and for about two days.
 - **Technical data:** server logs with IP address, browser type and errors, kept for up to 30 days to keep the service secure and working.
 - **Payments:** monobank processes card payments for Only Tools Plus and support payments. We receive only the payment status and amount, never card details. For subscriptions monobank keeps a card token so it can renew; you can remove it on the Plus page.
 
@@ -21,6 +22,7 @@ This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}
 - to provide the apps and keep your data in sync between devices;
 - to send the reminders and notifications you turn on;
 - to run the AI features you use;
+- to decide on your access request and write to you about it;
 - to answer your requests and handle payments and refunds;
 - to protect the service from abuse.
 
@@ -43,7 +45,7 @@ We use only what the apps need to work: sign-in tokens in your browser's storage
 
 ## How long we keep it
 
-Your data stays until you delete it or your account. GigHunter deletes found jobs after 30 days. Assistant keeps your reminders and facts until you delete them, and keeps the conversation history for 24 hours. After you delete your account, the data is erased from the live database right away and from backups within 35 days.
+Your data stays until you delete it or your account. GigHunter deletes found jobs after 30 days. Assistant keeps your reminders and facts until you delete them, and keeps the conversation history for 24 hours. Access requests are deleted 90 days after you send them, or earlier if we decline them or you ask us to. After you delete your account, the data is erased from the live database right away and from backups within 35 days.
 
 ## Your rights
 

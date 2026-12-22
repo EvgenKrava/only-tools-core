@@ -9,7 +9,7 @@ image: /shots/gighunter/og.jpg
 
 GigHunter проверяет фриланс-биржи до раза в 15 минут, отсеивает лишнее и присылает вам в Telegram только то, что совпадает с вашими навыками.
 
-**[Попросить приглашение](mailto:oldfromkb@gmail.com?subject=GigHunter%20invite)** **[Как это работает](#how)**
+**[Хочу доступ](/access/?app=gighunter)** **[Как это работает](#how)**
 
 ![Заказ с оценкой приходит в Telegram](/shots/gighunter/telegram-mobile.webp)
 ![Найденные заказы с оценкой под ваш профиль](/shots/gighunter/jobs-mobile.webp)
@@ -41,4 +41,4 @@ GigHunter проверяет фриланс-биржи до раза в 15 ми�
 
 ## Доступ открываем постепенно.
 
-**[Попросить приглашение](mailto:oldfromkb@gmail.com?subject=GigHunter%20invite)**
+**[Хочу доступ](/access/?app=gighunter)**

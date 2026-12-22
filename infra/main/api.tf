@@ -107,6 +107,12 @@ resource "aws_apigatewayv2_stage" "default" {
     throttling_burst_limit = 20
     throttling_rate_limit  = 10
   }
+  # The public form: a flood of requests must not use up the limit the other routes share.
+  route_settings {
+    route_key              = aws_apigatewayv2_route.access.route_key
+    throttling_burst_limit = 5
+    throttling_rate_limit  = 1
+  }
 }
 
 resource "aws_lambda_permission" "api" {

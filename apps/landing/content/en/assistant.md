@@ -8,7 +8,7 @@ kind: app
 
 Assistant works in a Telegram bot that you own. Write a message or send a voice message, for example "remind me on Friday at 15:00 to call the bank". Assistant makes the reminder and sends it on time.
 
-**[Request an invite](mailto:oldfromkb@gmail.com?subject=Assistant%20invite)** **[How it works](#how)**
+**[Request access](/access/?app=assistant)** **[How it works](#how)**
 
 ## What you get
 
@@ -38,4 +38,4 @@ The AI model is Claude. By default, Assistant uses Claude through Amazon Bedrock
 
 ## We're opening access gradually.
 
-**[Request an invite](mailto:oldfromkb@gmail.com?subject=Assistant%20invite)**
+**[Request access](/access/?app=assistant)**

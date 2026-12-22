@@ -8,7 +8,7 @@ kind: app
 
 Assistant працює в Telegram-боті, який належить вам. Напишіть повідомлення або надішліть голосове, наприклад «нагадай у п'ятницю о 15:00 зателефонувати в банк». Assistant створить нагадування і надішле його вчасно.
 
-**[Попросити запрошення](mailto:oldfromkb@gmail.com?subject=Assistant%20invite)** **[Як це працює](#how)**
+**[Хочу доступ](/access/?app=assistant)** **[Як це працює](#how)**
 
 ## Що ви отримуєте
 
@@ -38,4 +38,4 @@ AI-модель — Claude. Типово Assistant використовує Clau
 
 ## Ми відкриваємо доступ поступово.
 
-**[Попросити запрошення](mailto:oldfromkb@gmail.com?subject=Assistant%20invite)**
+**[Хочу доступ](/access/?app=assistant)**
