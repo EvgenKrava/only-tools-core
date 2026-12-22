@@ -8,6 +8,7 @@ Core owns what every app shares:
 - **Landing** at `onlytools.click`: the list of apps, each linking to its subdomain.
 - **OnlyTools account (SSO)**: one Cognito user pool with email and Google sign-in at
   `auth.onlytools.click`. Sign in once and every app lets you in.
+  The look of the sign-in page is in `infra/main/login_style.tf`, its pictures in `infra/main/login/`.
 - **Roles**: `platform-admin`, `<app>-user` and `<app>-admin` groups decide who can open what.
   Some apps are open to everyone, some are invite-only; subscriptions will grant roles later.
 - **Admin panel** at `onlytools.click/admin` (`admin.onlytools.click` redirects there): users, their roles in every app, app settings and

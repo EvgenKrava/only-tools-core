@@ -227,23 +227,10 @@ resource "aws_cognito_user_pool_client" "carlog_chatgpt" {
   depends_on = [aws_cognito_identity_provider.google]
 }
 
-resource "aws_cognito_managed_login_branding" "carlog_chatgpt" {
-  user_pool_id                = aws_cognito_user_pool.main.id
-  client_id                   = aws_cognito_user_pool_client.carlog_chatgpt.id
-  use_cognito_provided_values = true
-}
-
 resource "aws_ssm_parameter" "carlog_chatgpt_client" {
   name  = "/onlytools/auth/clients/carlog-chatgpt"
   type  = "String"
   value = aws_cognito_user_pool_client.carlog_chatgpt.id
-}
-
-resource "aws_cognito_managed_login_branding" "app" {
-  for_each                    = local.app_clients
-  user_pool_id                = aws_cognito_user_pool.main.id
-  client_id                   = aws_cognito_user_pool_client.app[each.key].id
-  use_cognito_provided_values = true
 }
 
 resource "aws_ssm_parameter" "app_client" {
@@ -275,12 +262,6 @@ resource "aws_cognito_user_pool_client" "core" {
     refresh_token = "days"
   }
   depends_on = [aws_cognito_identity_provider.google]
-}
-
-resource "aws_cognito_managed_login_branding" "core" {
-  user_pool_id                = aws_cognito_user_pool.main.id
-  client_id                   = aws_cognito_user_pool_client.core.id
-  use_cognito_provided_values = true
 }
 
 # ---- triggers ----
