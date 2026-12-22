@@ -21,7 +21,7 @@ This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}
 ## Why we use it
 
 - to provide the apps and keep your data in sync between devices;
-- to send the reminders and notifications you turn on;
+- to send the reminders and notifications you turn on, including CarLog reminders to your account email (you can turn them off in the CarLog profile);
 - to run the AI features you use;
 - to decide on your access request and write to you about it;
 - to answer your requests and handle payments and refunds;
@@ -32,7 +32,7 @@ We do not sell personal data and do not use it for advertising.
 
 ## Who processes it for us
 
-- **Amazon Web Services** (region us-east-1, USA): hosting, database, file storage, sign-in.
+- **Amazon Web Services** (region us-east-1, USA): hosting, database, file storage, sign-in, sending emails.
 - **AI providers:** when you scan an invoice or chat in CarLog, the text or image is sent to Claude models through Amazon Bedrock or Anthropic. These providers do not use the data to train models.
 - **ChatGPT (OpenAI):** only if you connect CarLog to ChatGPT. ChatGPT then receives the cars, service records, spending and reminders needed to answer you, and can save changes you ask for. OpenAI handles that data under its own privacy policy and your ChatGPT settings. You can disconnect CarLog in ChatGPT at any time.
 - **monobank personal API:** MoneyLog uses the personal token you connect to read your accounts and statement. It cannot make payments.
