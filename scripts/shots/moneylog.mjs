@@ -37,9 +37,14 @@ function api(t, lang) {
     id: `demo-${n}`, accountId: 'black', source: 'mono', time: `2026-12-${day}T${time}:00+02:00`, description: t.shops[shop],
     amount: uah(-amount), currencyCode: 980, category, categoryByUser: false,
   })
+  // The first days of the month, so that the bars at the top of the overview are all there.
+  const DAYS = [2480, 640, 310, 1180, 1960, 890, 420, 530, 1650, 380, 760, 1420, 720.5, 610, 1240, 480, 820, 350]
+  const KINDS = [[0, 'groceries'], [1, 'cafes'], [2, 'car'], [3, 'transport'], [4, 'shopping'], [5, 'groceries'], [6, 'cafes'], [7, 'home']]
+  const early = DAYS.map((v, i) => tx(100 + i, String(i + 1).padStart(2, '0'), '12:00', ...KINDS[i % KINDS.length], v)).reverse()
   const items = [
     tx(1, 22, '13:05', 1, 'cafes', 95), tx(2, 22, '09:40', 3, 'transport', 142), tx(3, 21, '19:12', 0, 'groceries', 864.5), tx(4, 21, '18:30', 2, 'car', 1250),
     tx(5, 20, '15:48', 6, 'cafes', 480), tx(6, 20, '11:20', 5, 'groceries', 615), tx(7, 19, '17:02', 4, 'shopping', 390), tx(8, 19, '12:15', 7, 'home', 720),
+    ...early,
   ]
   const change = (category, spent, average) => ({ category, spent: uah(spent), average: uah(average), changePct: Math.round((spent / average - 1) * 100) })
   const insight = {
