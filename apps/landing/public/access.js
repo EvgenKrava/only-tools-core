@@ -1,5 +1,5 @@
 import { currentUser } from '/auth.js'
-import { LANGS, getLang, setLang, pickText } from '/i18n.js'
+import { LANGS, getLang, pickText } from '/i18n.js'
 
 const CONTACT = 'oldfromkb@gmail.com'
 
@@ -46,10 +46,10 @@ const $ = (id) => document.getElementById(id)
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const params = new URLSearchParams(location.search)
 
-// Links from the app pages say which language the visitor was reading.
+// Links from the app pages say which language the visitor was reading. It counts for this page only:
+// the saved choice is made in the account.
 const asked = params.get('lang')
-if (LANGS.some((l) => l.code === asked)) setLang(asked)
-let lang = getLang()
+const lang = LANGS.some((l) => l.code === asked) ? asked : getLang()
 const t = (k, vars = {}) => (T[lang][k] ?? T.en[k]).replace(/\{(\w+)\}/g, (_, n) => vars[n] ?? '')
 
 const [all, user] = await Promise.all([fetch('/apps.json').then((r) => r.json()), currentUser().catch(() => null)])
@@ -67,8 +67,6 @@ function render() {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t) })
   const pre = { en: '', uk: '/uk', ru: '/ru' }[lang]
   document.querySelectorAll('.ot-nav__app').forEach((a) => { a.href = `${pre}/${a.dataset.id}` })
-  $('lang').innerHTML = LANGS.map((l) =>
-    `<button lang="${l.code}" title="${l.name}" aria-pressed="${l.code === lang}" data-lang="${l.code}">${l.label}</button>`).join('')
   if (app) $('scope').dataset.app = app.accent
 
   $('picks').innerHTML = apps.map((a) => `<label class="pick" data-app="${a.accent}">
@@ -97,14 +95,6 @@ function render() {
     <p class="ot-text">${t('done.text', { email: `<b>${esc(sentTo)}</b>`, app: esc(app.name) })}</p>
     <a class="ot-btn ot-btn--outline" href="/#apps">${t('done.home')}</a>`
 }
-
-$('lang').addEventListener('click', (e) => {
-  const code = e.target.closest('button')?.dataset.lang
-  if (!code || code === lang) return
-  lang = code
-  setLang(code)
-  render()
-})
 
 $('picks').addEventListener('change', (e) => {
   app = apps.find((a) => a.id === e.target.value)

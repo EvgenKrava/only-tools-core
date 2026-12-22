@@ -27,3 +27,6 @@ export function setLang(code) {
 
 /** Picks the current language's string from a {en, uk, ru} object (English as the fallback). */
 export const pickText = (obj, lang) => (obj && (obj[lang] ?? obj.en)) ?? ''
+
+/** App screenshots exist in every language: '/shots/carlog/x.webp' → '/shots/carlog/uk/x.webp'. */
+export const shotSrc = (path, lang) => path.replace(/^\/shots\/([^/]+)\//, `/shots/$1/${lang}/`)
