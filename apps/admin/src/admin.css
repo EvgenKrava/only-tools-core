@@ -16,6 +16,9 @@ button.ot-row { appearance: none; border: 0; width: 100%; text-align: left; font
 /* a long title (e.g. an e-mail on the user page) is cut with "…", it must not push the header wider than the phone */
 .header-title { min-width: 0; flex-wrap: nowrap; }
 .header-title > h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.people .ot-stat { min-width: 0; }
+.people .ot-stat__unit { font-size: var(--ot-t-xs); overflow-wrap: anywhere; }
 .logline { margin: 4px 0 0; white-space: pre-wrap; word-break: break-word; font: 600 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ot-ink-2); }
 .lang-switch button { padding: 7px 10px; }
 /* language switch: in the page header on phones, at the bottom of the nav rail/sidebar from tablet up */

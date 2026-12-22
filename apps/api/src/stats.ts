@@ -9,6 +9,7 @@ import { CognitoIdentityProviderClient, DescribeUserPoolCommand } from '@aws-sdk
 import { DynamoDBClient, GetItemCommand, PutItemCommand } from '@aws-sdk/client-dynamodb'
 import { APP_INFO, appForCostKeys } from './apps'
 import { countInGroup } from './cognito'
+import { people, type PeopleSnapshot } from './people'
 
 const ce = new CostExplorerClient({ region: 'us-east-1' })
 const budgets = new BudgetsClient({ region: 'us-east-1' })
@@ -37,18 +38,24 @@ export interface Snapshot {
     invocations30d: number
     daily: number[]
   }[]
+  /** Absent in snapshots made before people were counted, null when counting failed. */
+  people?: PeopleSnapshot | null
 }
 
 const iso = (d: Date) => d.toISOString().slice(0, 10)
 const round = (n: number) => Math.round(n * 100) / 100
 
 export async function buildSnapshot(now = new Date()): Promise<Snapshot> {
-  const [cost, activity, users] = await Promise.all([costs(now), lambdaActivity(now), userCounts()])
+  const [cost, activity, users, visitors] = await Promise.all([
+    costs(now), lambdaActivity(now), userCounts(),
+    people(now).catch((e: Error) => { console.error('people count failed', e); return null }),
+  ])
   return {
     generatedAt: now.toISOString(),
     currency: 'USD',
     budget: cost.budget,
     cost: cost.cost,
+    people: visitors,
     apps: APP_INFO.map((a) => ({
       id: a.id, name: a.name, ...users[a.id]!, ...(activity[a.id] ?? { invocations7d: 0, errors7d: 0, invocations30d: 0, daily: [] }),
     })),

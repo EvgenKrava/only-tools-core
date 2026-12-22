@@ -14,9 +14,16 @@ interface Snapshot {
     daily: { date: string; amount: number }[]
   }
   apps: { id: string; name: string; users: number | null; legacyUsers: number | null; invocations7d: number; errors7d: number; invocations30d: number; daily: number[] }[]
+  people?: {
+    since: string | null
+    byApp: Record<string, { came: number; started: number; returned: number; couldReturn: number }>
+  } | null
 }
 
-const ACCENT: Record<string, string> = { core: 'hub', carlog: 'car', gighunter: 'gig', foodlog: 'food' }
+const ACCENT: Record<string, string> = { core: 'hub', carlog: 'car', gighunter: 'gig', foodlog: 'food', moneylog: 'money', assistant: 'assistant' }
+/** The apps being developed come first; the rest are kept for personal use. */
+const FOCUS = ['carlog', 'moneylog']
+const STARTED = { carlog: 'startedCarlog', gighunter: 'startedGighunter', foodlog: 'startedFoodlog', moneylog: 'startedMoneylog', assistant: 'startedAssistant' } as const
 const usd = (n: number) => `$${n.toFixed(2)}`
 
 function Bars({ values, highlightLast = false, label }: { values: number[]; highlightLast?: boolean; label: string }) {
@@ -94,6 +101,34 @@ export function Overview() {
             <span className="ot-caption">{t('accountsHint')}</span>
           </div>
         </div>
+
+        <h2 className="ot-h3" style={{ marginTop: 8 }}>{t('people')}</h2>
+        {!snap.people ? <p className="ot-text">{t('peopleMissing')}</p> : (
+          <>
+            <p className="ot-caption">
+              {snap.people.since
+                ? t('peopleSince', { date: new Date(`${snap.people.since}T12:00:00Z`).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }) })
+                : t('peopleNone')} {t('peopleHint')}
+            </p>
+            <div className="ot-grid">
+              {[...snap.apps].sort((x, y) => Number(FOCUS.includes(y.id)) - Number(FOCUS.includes(x.id))).map((a) => {
+                const p = snap.people!.byApp[a.id]
+                if (!p) return null
+                return (
+                  <div key={a.id} className="ot-card" data-app={ACCENT[a.id]}>
+                    <h3 className="ot-h3">{a.name}</h3>
+                    <div className="people">
+                      <Stat value={num(p.came)} unit={t('came')} />
+                      <Stat value={num(p.started)} unit={t('started')} />
+                      <Stat value={p.couldReturn ? num(p.returned) : '—'} unit={p.couldReturn ? t('returned', { n: num(p.couldReturn) }) : t('returnedEarly')} />
+                    </div>
+                    <span className="ot-caption">{t(STARTED[a.id as keyof typeof STARTED])}</span>
+                  </div>
+                )
+              })}
+            </div>
+          </>
+        )}
 
         <h2 className="ot-h3" style={{ marginTop: 8 }}>{t('apps')}</h2>
         <div className="ot-grid">

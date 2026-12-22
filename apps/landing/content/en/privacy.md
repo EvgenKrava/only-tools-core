@@ -5,7 +5,7 @@ kind: legal
 ---
 # Privacy policy
 
-Effective date: 18 November 2026.
+Effective date: 22 December 2026.
 
 This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}} ("we"), handles personal data in the Only Tools apps at onlytools.click: CarLog, FoodLog, GigHunter, MoneyLog and Assistant. We follow the Law of Ukraine "On Personal Data Protection" and, for users in the EU, the GDPR.
 
@@ -14,6 +14,7 @@ This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}
 - **Account:** email address, name if you give it, and the sign-in method (password or Google). Passwords are stored by Amazon Cognito as salted hashes; we never see them.
 - **What you enter in the apps:** cars, service records, reminders, receipts and photos in CarLog; food entries, products, dishes, targets, height, weight and age in FoodLog; your profile, settings, Telegram bot token and Claude API key in GigHunter; your monobank personal token (stored encrypted with AWS KMS), accounts, transactions, categories, rules and budgets in MoneyLog; your Telegram bot token and, if you add it, your Anthropic API key (both stored encrypted with AWS KMS), your messages, reminders, reminder settings and the facts you ask it to remember in Assistant.
 - **Technical data:** server logs with IP address, browser type and errors, kept for up to 30 days to keep the service secure and working.
+- **Visits:** for each app, the first and the last day you opened it and whether you have started using it (for example, added a first record). From this we count how many people come and return. We do not record pages or clicks, and we delete these dates when your Only Tools account is deleted.
 - **Payments:** monobank processes card payments for Only Tools Plus and support payments. We receive only the payment status and amount, never card details. For subscriptions monobank keeps a card token so it can renew; you can remove it on the Plus page.
 
 ## Why we use it
@@ -22,6 +23,7 @@ This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}
 - to send the reminders and notifications you turn on;
 - to run the AI features you use;
 - to answer your requests and handle payments and refunds;
+- to see how many people use each app and decide what to improve;
 - to protect the service from abuse.
 
 We do not sell personal data and do not use it for advertising.
