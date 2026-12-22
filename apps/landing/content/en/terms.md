@@ -1,19 +1,19 @@
 ---
 title: Terms of service | Only Tools
-description: The public offer agreement for using Only Tools apps: CarLog, FoodLog, GigHunter, MoneyLog and Assistant.
+description: The public offer agreement for using Only Tools apps: CarLog, FoodLog and MoneyLog.
 kind: legal
 ---
 # Terms of service (public offer)
 
-Effective date: 18 November 2026.
+Effective date: 22 December 2026.
 
 These terms are a public offer by {{fop_name}}, individual entrepreneur, tax ID {{tax_id}} (the "Provider"), to any person (the "User") to use the online services published at onlytools.click and its subdomains (the "Services"). By creating an account or using the Services, the User accepts these terms in full.
 
 ## 1. The Services
 
-1. Only Tools is a set of web apps: CarLog (car service log), FoodLog (food and calorie diary), GigHunter (freelance job alerts, by invitation), MoneyLog (personal finance tracker, by invitation) and Assistant (personal AI assistant in Telegram, by invitation).
+1. Only Tools is a set of web apps: CarLog (car service log), FoodLog (food and calorie diary) and MoneyLog (personal finance tracker, by invitation).
 2. The Services work in a web browser and can be installed on a phone from the browser. One Only Tools account gives access to every app the User has access to.
-3. Each app is described on its page: [CarLog](/carlog), [FoodLog](/foodlog), [GigHunter](/gighunter), [MoneyLog](/moneylog), [Assistant](/assistant).
+3. Each app is described on its page: [CarLog](/carlog), [FoodLog](/foodlog) and [MoneyLog](/moneylog).
 
 ## 2. Account
 
@@ -50,7 +50,7 @@ The User agrees not to:
 
 ## 6. AI features
 
-Some features (invoice scanning in CarLog, job scoring and chat in GigHunter) use AI models. AI output may contain mistakes; the User checks it before relying on it. FoodLog targets and nutrition values are for information only and are not medical advice.
+Some features (for example, invoice scanning in CarLog) use AI models. AI output may contain mistakes; the User checks it before relying on it. FoodLog targets and nutrition values are for information only and are not medical advice.
 
 ## 7. Availability and changes
 

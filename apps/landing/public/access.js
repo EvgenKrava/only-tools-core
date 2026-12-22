@@ -7,7 +7,7 @@ const T = {
   en: {
     'meta.title': 'Request access | Only Tools',
     'nav.home': 'Home', 'nav.apps': 'Apps', 'nav.support': 'Support', 'nav.account': 'Account',
-    title: 'Request access', text: 'These apps open gradually, by invite. Leave your email and we will write when yours is ready.',
+    title: 'Request access', text: 'Access opens gradually, by invite. Leave your email and we will write when yours is ready.',
     app: 'Which app?', email: 'Your email', emailHint: 'If you already have an Only Tools account, use its email.',
     note: 'What do you need it for? (optional)', send: 'Request access', sending: 'Sending…',
     legal: 'We use your email only to answer this request and delete it after 90 days. {link}', privacy: 'Privacy policy',
@@ -19,7 +19,7 @@ const T = {
   uk: {
     'meta.title': 'Хочу доступ | Only Tools',
     'nav.home': 'Головна', 'nav.apps': 'Застосунки', 'nav.support': 'Підтримати', 'nav.account': 'Акаунт',
-    title: 'Хочу доступ', text: 'Ці застосунки відкриваємо поступово, за запрошенням. Залиште email, і ми напишемо, коли все буде готово.',
+    title: 'Хочу доступ', text: 'Доступ відкриваємо поступово, за запрошенням. Залиште email, і ми напишемо, коли все буде готово.',
     app: 'Який застосунок?', email: 'Ваш email', emailHint: 'Якщо вже маєте акаунт Only Tools, вкажіть його email.',
     note: 'Для чого він вам? (необов’язково)', send: 'Хочу доступ', sending: 'Надсилаємо…',
     legal: 'Email потрібен лише для відповіді на цю заявку, через 90 днів ми його видалимо. {link}', privacy: 'Політика конфіденційності',
@@ -31,7 +31,7 @@ const T = {
   ru: {
     'meta.title': 'Хочу доступ | Only Tools',
     'nav.home': 'Главная', 'nav.apps': 'Приложения', 'nav.support': 'Поддержать', 'nav.account': 'Аккаунт',
-    title: 'Хочу доступ', text: 'Эти приложения открываем постепенно, по приглашению. Оставьте email, и мы напишем, когда всё будет готово.',
+    title: 'Хочу доступ', text: 'Доступ открываем постепенно, по приглашению. Оставьте email, и мы напишем, когда всё будет готово.',
     app: 'Какое приложение?', email: 'Ваш email', emailHint: 'Если уже есть аккаунт Only Tools, укажите его email.',
     note: 'Для чего оно вам? (необязательно)', send: 'Хочу доступ', sending: 'Отправляем…',
     legal: 'Email нужен только для ответа на эту заявку, через 90 дней мы его удалим. {link}', privacy: 'Политика конфиденциальности',
@@ -55,7 +55,7 @@ const t = (k, vars = {}) => (T[lang][k] ?? T.en[k]).replace(/\{(\w+)\}/g, (_, n)
 const [all, user] = await Promise.all([fetch('/apps.json').then((r) => r.json()), currentUser().catch(() => null)])
 // MoneyLog first: it is the one being opened to more people.
 const apps = all.filter((a) => a.status === 'invite').sort((a, b) => (b.id === 'moneylog') - (a.id === 'moneylog'))
-let app = apps.find((a) => a.id === params.get('app')) ?? null
+let app = apps.find((a) => a.id === params.get('app')) ?? (apps.length === 1 ? apps[0] : null)
 let error = ''
 let sentTo = ''
 let sending = false

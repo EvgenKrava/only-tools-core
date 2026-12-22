@@ -14,7 +14,7 @@ describe('parseGroups', () => {
 
 describe('roles', () => {
   it('knows app and platform roles only', () => {
-    expect(isRole('gighunter-user')).toBe(true)
+    expect(isRole('moneylog-user')).toBe(true)
     expect(isRole('foodlog-admin')).toBe(true)
     expect(isRole('root')).toBe(false)
   })

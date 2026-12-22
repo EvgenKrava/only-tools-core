@@ -87,25 +87,9 @@ async function hasStarted(v: Visit): Promise<boolean> {
   return false
 }
 
-/** The Assistant lives in Telegram, so opening its site says little. Its conversation row expires 24 h
- *  after the last message, which gives the day of that message. */
-async function lastTelegramDay(v: Visit): Promise<string | null> {
-  const { table } = APP_INFO.find((a) => a.id === v.app)!.started!
-  const out = await ddb.send(new QueryCommand({
-    TableName: table, KeyConditionExpression: '#pk = :pk AND #sk = :sk', Select: 'SPECIFIC_ATTRIBUTES', ProjectionExpression: '#ttl',
-    ExpressionAttributeNames: { '#pk': 'pk', '#sk': 'sk', '#ttl': 'ttl' },
-    ExpressionAttributeValues: { ':pk': { S: `USER#${v.sub}` }, ':sk': { S: 'HISTORY' } },
-  }))
-  const ttl = Number(out.Items?.[0]?.ttl?.N ?? 0)
-  return ttl ? new Date((ttl - 86_400) * 1000).toISOString().slice(0, 10) : null
-}
-
 async function refreshVisit(v: Visit): Promise<void> {
   const before = { ...v }
-  if (v.app === 'assistant') {
-    const day = await lastTelegramDay(v)
-    if (day) { v.started = true; if (day > v.lastDay) v.lastDay = day }
-  } else if (!v.started) v.started = await hasStarted(v)
+  if (!v.started) v.started = await hasStarted(v)
   if (v.started === before.started && v.lastDay === before.lastDay) return
   await ddb.send(new UpdateItemCommand({
     TableName: process.env.TABLE_NAME!, Key: { pk: { S: v.pk } },
