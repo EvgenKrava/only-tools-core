@@ -50,6 +50,7 @@ const T = {
     'how.2.t': 'Add it to your home screen', 'how.2.d': 'Open the app in your phone\'s browser and tap "Add to Home Screen". No app store.',
     'how.3.t': 'Use it like a native app', 'how.3.d': 'Full screen, light and dark theme, three languages.',
     'guest.cta': 'Create a free account',
+    'foot.business': 'For business', 'foot.plugins': 'ChatGPT plugins',
     'biz.kicker': 'For business', 'biz.title': 'We connect your business to ChatGPT',
     'biz.text': 'If your business runs on the web, we can build a ChatGPT plugin for it: a shop, a booking service, a SaaS product. Your customers ask in the chat, and ChatGPT works with your service.',
     'biz.1.t': 'We choose what to connect', 'biz.1.d': 'Product search, booking, order status: the actions that are useful to your customers.',
@@ -108,6 +109,7 @@ const T = {
     'how.2.t': 'Додайте на головний екран', 'how.2.d': 'Відкрийте застосунок у браузері телефона й натисніть «На початковий екран». Без магазину застосунків.',
     'how.3.t': 'Користуйтеся як звичайним застосунком', 'how.3.d': 'На весь екран, світла й темна теми, три мови.',
     'guest.cta': 'Створити безкоштовний акаунт',
+    'foot.business': 'Для бізнесу', 'foot.plugins': 'Плагіни ChatGPT',
     'biz.kicker': 'Для бізнесу', 'biz.title': 'Підключимо ваш бізнес до ChatGPT',
     'biz.text': 'Якщо ваш бізнес працює в інтернеті, ми можемо зробити для нього плагін ChatGPT: для магазину, сервісу запису чи SaaS-продукту. Клієнт пише в чаті, а ChatGPT працює з вашим сервісом.',
     'biz.1.t': 'Оберемо, що підключати', 'biz.1.d': 'Пошук товарів, запис, статус замовлення: дії, корисні вашим клієнтам.',
@@ -166,6 +168,7 @@ const T = {
     'how.2.t': 'Добавьте на главный экран', 'how.2.d': 'Откройте приложение в браузере телефона и нажмите «На экран „Домой“». Без магазина приложений.',
     'how.3.t': 'Пользуйтесь как обычным приложением', 'how.3.d': 'На весь экран, светлая и тёмная темы, три языка.',
     'guest.cta': 'Создать бесплатный аккаунт',
+    'foot.business': 'Для бизнеса', 'foot.plugins': 'Плагины ChatGPT',
     'biz.kicker': 'Для бизнеса', 'biz.title': 'Подключим ваш бизнес к ChatGPT',
     'biz.text': 'Если ваш бизнес работает в интернете, мы можем сделать для него плагин ChatGPT: для магазина, сервиса записи или SaaS-продукта. Клиент пишет в чате, а ChatGPT работает с вашим сервисом.',
     'biz.1.t': 'Выберем, что подключать', 'biz.1.d': 'Поиск товаров, запись, статус заказа: действия, полезные вашим клиентам.',
@@ -227,6 +230,7 @@ function render() {
   document.documentElement.lang = lang
   document.title = t('meta.title')
   document.querySelector('meta[name="description"]').content = t('meta.desc')
+  $('biz-more')?.setAttribute('href', `${pre}/chatgpt-plugins`)
   $('biz-cta')?.setAttribute('href', `mailto:oldfromkb@gmail.com?subject=${encodeURIComponent(t('biz.subject'))}`)
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t) })
   // App links in the shared nav go to the app pages in the chosen language.
@@ -241,6 +245,7 @@ function render() {
   $('foot').innerHTML = `
     <nav aria-label="${esc(t('foot.apps'))}"><b>${esc(t('foot.apps'))}</b>${apps.map((a) => link(`${pre}/${a.id}`, a.name)).join('')}</nav>
     <nav aria-label="${esc(t('foot.blog'))}"><b>${esc(t('foot.blog'))}</b>${link(`${pre}/blog/car-service-history`, 'CarLog')}${link(`${pre}/blog/calorie-counting-ukrainian-products`, 'FoodLog')}${link(`${pre}/blog/freelance-job-alerts-telegram`, 'GigHunter')}</nav>
+    <nav aria-label="${esc(t('foot.business'))}"><b>${esc(t('foot.business'))}</b>${link(`${pre}/chatgpt-plugins`, t('foot.plugins'))}</nav>
     <nav aria-label="${esc(t('foot.legal'))}"><b>${esc(t('foot.legal'))}</b>${link(`${pre}/terms`, t('foot.terms'))}${link(`${pre}/privacy`, t('foot.privacy'))}${link(`${pre}/refunds`, t('foot.refunds'))}${link(`${pre}/contacts`, t('foot.contacts'))}</nav>
     <p class="ot-caption">© ${new Date().getFullYear()} Only Tools · onlytools.click</p>`
 
