@@ -5,6 +5,7 @@ locals {
     TABLE_NAME   = aws_dynamodb_table.admin.name
     BUDGET_NAME  = var.budget_name
     ACCOUNT_ID   = data.aws_caller_identity.current.account_id
+    ACCESS_TABLE = aws_dynamodb_table.access.name
     CLIENT_APPS  = jsonencode({ for app, c in aws_cognito_user_pool_client.app : c.id => app })
   }
 }

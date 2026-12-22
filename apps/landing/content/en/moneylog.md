@@ -9,7 +9,7 @@ image: /shots/moneylog/og.jpg
 
 MoneyLog imports your monobank transactions, puts every purchase into a category and shows how your month compares with your budget.
 
-**[Request an invite](mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite)** **[How it works](#how)**
+**[Request access](/access/?app=moneylog)** **[How it works](#how)**
 
 ![The month on one screen](/shots/moneylog/overview-mobile.webp)
 ![Limits by category](/shots/moneylog/budget-mobile.webp)
@@ -40,4 +40,4 @@ MoneyLog reads your statement only. A monobank personal token cannot make paymen
 
 ## We're opening access gradually.
 
-**[Request an invite](mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite)**
+**[Request access](/access/?app=moneylog)**

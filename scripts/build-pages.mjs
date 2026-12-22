@@ -70,6 +70,8 @@ const shot = (src, lang) => {
 }
 
 const localHref = (href, lang) =>
+  // The request form is one page too; it takes the language from the link.
+  href.startsWith('/access/') ? `${href}&lang=${lang}` :
   // The home page "/" is one page for every language (it switches in place), so it keeps no prefix.
   href.startsWith('/') && href !== '/' && !href.startsWith('//') && !/\.\w+$/.test(href) ? `${PREFIX[lang]}${href}` : href
 
@@ -244,8 +246,8 @@ if (existsSync(homeFile)) {
   }))
 }
 
-// The hand-written home page and /plus/ get the same shared nav as the generated pages.
-for (const [file, active] of [['index.html', 'home'], [join('plus', 'index.html'), 'plus']]) {
+// The hand-written home page, /plus/ and /access/ get the same shared nav as the generated pages.
+for (const [file, active] of [['index.html', 'home'], [join('plus', 'index.html'), 'plus'], [join('access', 'index.html'), null]]) {
   const f = join(OUT, file)
   if (existsSync(f)) writeFileSync(f, withSiteNav(readFileSync(f, 'utf8'), active))
 }

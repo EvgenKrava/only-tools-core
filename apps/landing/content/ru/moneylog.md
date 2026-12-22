@@ -9,7 +9,7 @@ image: /shots/moneylog/og.jpg
 
 MoneyLog импортирует ваши операции из monobank, кладёт каждую покупку в категорию и показывает, как ваш месяц выглядит по сравнению с бюджетом.
 
-**[Запросить приглашение](mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite)** **[Как это работает](#how)**
+**[Хочу доступ](/access/?app=moneylog)** **[Как это работает](#how)**
 
 ![Месяц на одном экране](/shots/moneylog/overview-mobile.webp)
 ![Лимиты по категориям](/shots/moneylog/budget-mobile.webp)
@@ -40,4 +40,4 @@ MoneyLog только читает выписку. Личный токен monob
 
 ## Мы открываем доступ постепенно.
 
-**[Запросить приглашение](mailto:oldfromkb@gmail.com?subject=MoneyLog%20invite)**
+**[Хочу доступ](/access/?app=moneylog)**
