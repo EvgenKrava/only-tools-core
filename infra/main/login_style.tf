@@ -69,7 +69,8 @@ locals {
       } })
       form = merge(
         { borderRadius = 24, logo = { enabled = true } },
-        { for m, c in local.login_modes : m => { backgroundColor = c.surface, borderColor = c.line } },
+        # On phones the form fills the whole screen, so it takes the page colour, not the white of a card.
+        { for m, c in local.login_modes : m => { backgroundColor = c.bg, borderColor = c.line } },
       )
       idpButton      = { standard = local.login_outline_button }
       pageBackground = { for m, c in local.login_modes : m => { color = c.bg } }
