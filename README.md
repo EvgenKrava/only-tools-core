@@ -10,7 +10,7 @@ Core owns what every app shares:
   `auth.onlytools.click`. Sign in once and every app lets you in.
 - **Roles**: `platform-admin`, `<app>-user` and `<app>-admin` groups decide who can open what.
   Some apps are open to everyone, some are invite-only; subscriptions will grant roles later.
-- **Admin panel** at `onlytools.click/admin`: users, their roles in every app, app settings and
+- **Admin panel** at `onlytools.click/admin` (`admin.onlytools.click` redirects there): users, their roles in every app, app settings and
   metrics, in one place.
 
 ## Apps

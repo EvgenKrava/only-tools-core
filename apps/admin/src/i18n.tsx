@@ -23,14 +23,15 @@ function saveLang(code: Lang) {
 
 const en = {
   loading: 'Loading…', noAccess: 'No access', noAccessText: 'The admin panel is for Only Tools administrators.',
-  backHome: 'Back to Only Tools', overview: 'Overview', users: 'Users', errors: 'Errors', settings: 'Settings',
+  backHome: 'Back to Only Tools', overview: 'Overview', users: 'Users', errors: 'Errors',
   language: 'Language',
+  more: 'More', costs: 'Costs', openApp: 'Open the app', openSite: 'Only Tools website', signOut: 'Sign out', signedInAs: 'Signed in as {email}',
+  loadAndCost: 'Load and cost', noAppData: 'No data about this app yet.', allApps: 'All', ofLatest: '{n} among the latest {max}',
   // Overview
   refresh: 'Refresh', refreshing: 'Refreshing…', updated: 'Updated {when} · refreshes daily',
   awsMonth: 'AWS this month', ofBudget: 'of {budget} budget', forecast: 'Forecast {v}', lastMonth: 'Last month {v}',
   dailyCost: 'Daily cost, this month', dailyCostAria: 'Daily AWS cost this month', costLag: 'AWS cost data lags by up to a day.',
   accounts: 'Only Tools accounts', accountsUnit: 'app accesses in the shared account',
-  accountsHint: 'Until an app moves to the shared sign-in, its own user count is shown on its card.',
   apps: 'Apps', errors7d: '{n} errors / 7d', noErrors: 'No errors', usersUnit: 'users', ownSignIn: 'in its own sign-in',
   requests7d: 'requests / 7d', thisMonth: 'this month', requestsAria: '{app} requests per day, last 30 days',
   requestsDaily: 'Requests per day, last 30 days', shared: 'Shared and untagged',
@@ -74,13 +75,14 @@ type Key = keyof typeof en
 
 const uk: Record<Key, string> = {
   loading: 'Завантаження…', noAccess: 'Немає доступу', noAccessText: 'Адмін-панель доступна лише адміністраторам Only Tools.',
-  backHome: 'Назад до Only Tools', overview: 'Огляд', users: 'Користувачі', errors: 'Помилки', settings: 'Налаштування',
+  backHome: 'Назад до Only Tools', overview: 'Огляд', users: 'Користувачі', errors: 'Помилки',
   language: 'Мова',
+  more: 'Ще', costs: 'Витрати', openApp: 'Відкрити застосунок', openSite: 'Сайт Only Tools', signOut: 'Вийти', signedInAs: 'Ви увійшли як {email}',
+  loadAndCost: 'Навантаження й витрати', noAppData: 'Про цей застосунок ще немає даних.', allApps: 'Усі', ofLatest: '{n} серед останніх {max}',
   refresh: 'Оновити', refreshing: 'Оновлення…', updated: 'Оновлено {when} · оновлюється щодня',
   awsMonth: 'AWS цього місяця', ofBudget: 'з бюджету {budget}', forecast: 'Прогноз {v}', lastMonth: 'Минулий місяць {v}',
   dailyCost: 'Витрати по днях, цей місяць', dailyCostAria: 'Щоденні витрати AWS цього місяця', costLag: 'Дані про витрати AWS запізнюються до доби.',
   accounts: 'Акаунти Only Tools', accountsUnit: 'доступів до застосунків у спільному акаунті',
-  accountsHint: 'Поки застосунок не перейшов на спільний вхід, його власна кількість користувачів показана на картці.',
   apps: 'Застосунки', errors7d: '{n} помилок / 7 дн', noErrors: 'Без помилок', usersUnit: 'користувачів', ownSignIn: 'у власному вході',
   requests7d: 'запитів / 7 дн', thisMonth: 'цього місяця', requestsAria: '{app}: запити по днях, останні 30 днів',
   requestsDaily: 'Запити по днях, останні 30 днів', shared: 'Спільне й без тегів',
@@ -120,13 +122,14 @@ const uk: Record<Key, string> = {
 
 const ru: Record<Key, string> = {
   loading: 'Загрузка…', noAccess: 'Нет доступа', noAccessText: 'Админ-панель доступна только администраторам Only Tools.',
-  backHome: 'Назад в Only Tools', overview: 'Обзор', users: 'Пользователи', errors: 'Ошибки', settings: 'Настройки',
+  backHome: 'Назад в Only Tools', overview: 'Обзор', users: 'Пользователи', errors: 'Ошибки',
   language: 'Язык',
+  more: 'Ещё', costs: 'Расходы', openApp: 'Открыть приложение', openSite: 'Сайт Only Tools', signOut: 'Выйти', signedInAs: 'Вы вошли как {email}',
+  loadAndCost: 'Нагрузка и расходы', noAppData: 'Об этом приложении ещё нет данных.', allApps: 'Все', ofLatest: '{n} среди последних {max}',
   refresh: 'Обновить', refreshing: 'Обновление…', updated: 'Обновлено {when} · обновляется ежедневно',
   awsMonth: 'AWS в этом месяце', ofBudget: 'из бюджета {budget}', forecast: 'Прогноз {v}', lastMonth: 'Прошлый месяц {v}',
   dailyCost: 'Расходы по дням, этот месяц', dailyCostAria: 'Ежедневные расходы AWS в этом месяце', costLag: 'Данные о расходах AWS запаздывают до суток.',
   accounts: 'Аккаунты Only Tools', accountsUnit: 'доступов к приложениям в общем аккаунте',
-  accountsHint: 'Пока приложение не перешло на общий вход, его собственное число пользователей показано на карточке.',
   apps: 'Приложения', errors7d: '{n} ошибок / 7 дн', noErrors: 'Без ошибок', usersUnit: 'пользователей', ownSignIn: 'в собственном входе',
   requests7d: 'запросов / 7 дн', thisMonth: 'в этом месяце', requestsAria: '{app}: запросы по дням, последние 30 дней',
   requestsDaily: 'Запросы по дням, последние 30 дней', shared: 'Общее и без тегов',

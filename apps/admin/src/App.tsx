@@ -1,17 +1,24 @@
-import { useEffect, useState } from 'react'
-import { auth, type SessionUser } from './auth'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { api, auth, type SessionUser } from './auth'
 import { Icon } from './icons'
 import { Users } from './Users'
 import { Overview } from './Overview'
+import { AppPage } from './AppPage'
 import { Errors } from './Errors'
 import { Billing } from './Billing'
+import { More } from './More'
 import { LangSwitch, useT } from './i18n'
+import { Link, href, navigate, useRoute } from './router'
+import { useSnapshot } from './snapshot'
+import { APPS } from './types'
 
-type Tab = 'overview' | 'users' | 'billing' | 'errors' | 'settings'
+type Tab = 'overview' | 'users' | 'errors' | 'more'
+const TAB_PATH: Record<Tab, string> = { overview: '/', users: '/users', errors: '/errors', more: '/more' }
+/** Which tab is lit for each address; pages opened from a tab keep that tab lit. */
+const TAB_OF: Record<string, Tab> = { '': 'overview', apps: 'overview', users: 'users', errors: 'errors', more: 'more', billing: 'more' }
 
 export function App() {
   const [me, setMe] = useState<SessionUser | null | undefined>(undefined)
-  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(location.search).get('tab') === 'users' ? 'users' : 'overview'))
   const { t } = useT()
 
   useEffect(() => {
@@ -32,33 +39,69 @@ export function App() {
         <a className="ot-btn" href="/">{t('backHome')}</a>
       </div></div>
     )
+  return <Shell me={me} />
+}
 
-  const item = (id: Tab, label: string, icon: string, soon = false) => (
-    <button className={`ot-nav__item${tab === id ? ' is-active' : ''}`} aria-current={tab === id ? 'page' : undefined}
-      onClick={() => setTab(id)} disabled={soon} style={soon ? { opacity: 0.45 } : undefined}>
-      <span className="ot-nav__pill"><Icon name={icon} /></span>{label}
-    </button>
-  )
+function Shell({ me }: { me: SessionUser }) {
+  const { t } = useT()
+  const route = useRoute()
+  const stats = useSnapshot()
+  const tab = TAB_OF[route.section]
+  const [waiting, setWaiting] = useState(0)
+  const main = useRef<HTMLElement>(null)
+  const scrolls = useRef(new Map<string, number>())
+
+  // The number on the Users tab. It is only a hint, so a failure stays silent here; the Users page shows it.
+  useEffect(() => {
+    api<{ requests: { status: string }[] }>('/access').then((d) => setWaiting(d.requests.filter((r) => r.status === 'new').length)).catch(() => {})
+  }, [])
+  useEffect(() => { if (!tab) navigate('/', { replace: true }) }, [tab])
+  useEffect(() => { document.title = `${tab ? t(tab) : 'Admin'} · Only Tools` }, [tab, t])
+  // A new page starts at the top; "back" returns to where the list was left.
+  useLayoutEffect(() => { main.current?.scrollTo(0, scrolls.current.get(route.key) ?? 0) }, [route.key])
+
+  const item = (id: Tab, icon: string, badge = 0) => {
+    const path = TAB_PATH[id]
+    return (
+      <Link to={path} className={`ot-nav__item${tab === id ? ' is-active' : ''}`} aria-current={tab === id ? 'page' : undefined}
+        onClick={(e) => {
+          // Tapping the open tab again scrolls its page up instead of adding the same page to the history.
+          if (location.pathname.replace(/\/$/, '') === href(path) && !location.search) { e.preventDefault(); main.current?.scrollTo({ top: 0, behavior: 'smooth' }) }
+        }}>
+        <span className="ot-nav__pill"><Icon name={icon} />{badge > 0 && <b className="nav-badge" aria-hidden="true">{badge}</b>}</span>
+        <span>{t(id)}</span>{badge > 0 && <span className="sr-only">{t('requests')}: {badge}</span>}
+      </Link>
+    )
+  }
 
   return (
     <div className="ot-shell">
       <div className="ot-layout">
         <nav className="ot-nav" aria-label="Admin">
-          <a className="ot-brand ot-nav__brand" href="/"><b className="ot-logo" aria-hidden="true"><i /><i /><i /><i /></b><span>Admin</span></a>
-          {item('overview', t('overview'), 'chart')}
-          {item('users', t('users'), 'users')}
-          {item('billing', t('billing'), 'star')}
-          {item('errors', t('errors'), 'alert')}
-          {item('settings', t('settings'), 'gear', true)}
-          <span className="ot-nav__spacer" />
-          <div className="nav-lang"><LangSwitch /></div>
-          <a className="ot-nav__item" href="/"><span className="ot-nav__pill"><Icon name="home" /></span>Only Tools</a>
+          <Link to="/" className="ot-brand ot-nav__brand"><b className="ot-logo" aria-hidden="true"><i /><i /><i /><i /></b><span>Admin</span></Link>
+          {item('overview', 'chart')}
+          {item('users', 'users', waiting)}
+          {item('errors', 'alert')}
+          {item('more', 'more')}
+          <div className="ot-nav__apps nav-apps">
+            <span className="ot-nav__label">{t('apps')}</span>
+            {APPS.map((a) => {
+              const on = route.section === 'apps' && route.id === a.id
+              return (
+                <Link key={a.id} to={`/apps/${a.id}`} className={`ot-nav__app${on ? ' is-current' : ''}`} data-app={a.accent} aria-current={on ? 'page' : undefined}>
+                  <span className="ot-appicon"><Icon name={a.id} /></span>{a.name}
+                </Link>
+              )
+            })}
+          </div>
         </nav>
-        <main className="ot-main">
-          {tab === 'overview' && <Overview />}
-          {tab === 'users' && <Users me={me} />}
-          {tab === 'billing' && <Billing />}
-          {tab === 'errors' && <Errors />}
+        <main className="ot-main" ref={main} onScroll={(e) => scrolls.current.set(route.key, e.currentTarget.scrollTop)}>
+          {route.section === '' && <Overview stats={stats} />}
+          {route.section === 'apps' && <AppPage id={route.id} stats={stats} />}
+          {route.section === 'users' && <Users me={me} id={route.id} onWaiting={setWaiting} />}
+          {route.section === 'errors' && <Errors app={route.query.get('app')} />}
+          {route.section === 'more' && <More me={me} />}
+          {route.section === 'billing' && <Billing />}
         </main>
       </div>
     </div>

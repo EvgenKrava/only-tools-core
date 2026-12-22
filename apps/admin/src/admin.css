@@ -6,10 +6,9 @@ body { overflow: hidden; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 .role-grid { display: grid; grid-template-columns: 1fr auto auto; gap: 10px 16px; align-items: center; }
 .role-grid .head { font-size: var(--ot-t-xs); font-weight: 800; color: var(--ot-mut); text-transform: uppercase; letter-spacing: .04em; }
-.ot-row { cursor: pointer; }
+a.ot-row, button.ot-row { cursor: pointer; color: inherit; text-decoration: none; }
 button.ot-row { appearance: none; border: 0; width: 100%; text-align: left; font: inherit; }
 .err { color: var(--ot-bad); font-weight: 700; }
-.ot-nav__item { cursor: pointer; background: none; border: 0; }
 /* 140px fits a 7-digit count at 26px; min-width 0 lets an even longer value wrap instead of widening the page */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 12px; }
 .stats > * { min-width: 0; overflow-wrap: anywhere; }
@@ -18,32 +17,39 @@ button.ot-row { appearance: none; border: 0; width: 100%; text-align: left; font
 .header-title > h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Telegram-style grouped list: one surface, inset hairlines, solid icon squares, the explanation in grey below */
 .tg-group { background: var(--ot-surface); border-radius: var(--ot-r-lg); overflow: hidden; }
-.tg-row { display: flex; gap: 12px; padding-left: 14px; }
-.tg-row__icon { width: 32px; height: 32px; margin-top: 12px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--ot-accent); color: #fff; }
+.tg-row { display: flex; gap: 12px; padding: 0 0 0 14px; color: inherit; text-decoration: none; }
+button.tg-row { appearance: none; border: 0; background: none; width: 100%; text-align: left; font: inherit; cursor: pointer; }
+:is(a, button).tg-row:hover, :is(a, button).tg-row:active { background: var(--ot-surface-2); }
+:is(a, button).tg-row:focus-visible { outline: none; box-shadow: inset var(--ot-focus); }
+.tg-row__icon { width: 32px; height: 32px; margin-top: 12px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--ot-accent); color: var(--ot-on-accent); }
+.tg-row__icon--bad { background: var(--ot-bad); color: #fff; }
 .tg-row__icon .ot-icon { width: 20px; height: 20px; }
-.tg-row__body { flex: 1; min-width: 0; padding: 11px 14px 12px 0; }
+.tg-row__body { flex: 1; min-width: 0; padding: 11px 14px 12px 0; display: flex; flex-direction: column; justify-content: center; min-height: 56px; box-sizing: border-box; }
 .tg-row + .tg-row .tg-row__body { border-top: 1px solid var(--ot-line); }
-.tg-row h3 { margin: 0; font-size: var(--ot-t-md); font-weight: 800; line-height: 1.25; }
-.tg-row p { margin: 1px 0 0; font-size: var(--ot-t-sm); font-weight: 600; line-height: 1.35; color: var(--ot-mut); }
-.tg-row__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tg-row__head { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.tg-row__title { flex: 1; min-width: 0; font-size: var(--ot-t-md); font-weight: 800; line-height: 1.25; }
+.tg-row__head > .ot-icon { width: 18px; height: 18px; flex: none; color: var(--ot-mut); }
+.tg-row__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
 .tg-row__nums b { display: block; font-size: var(--ot-t-lg); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .tg-row__nums em { margin-left: 5px; font-style: normal; font-size: var(--ot-t-xs); color: var(--ot-good); }
-.tg-row__nums span { font-size: var(--ot-t-xs); font-weight: 600; color: var(--ot-mut); }
+.tg-row__nums small { font-size: var(--ot-t-xs); font-weight: 600; color: var(--ot-mut); }
 .tg-note { margin: 0; padding: 0 14px; font-size: var(--ot-t-sm); font-weight: 600; line-height: 1.4; color: var(--ot-mut); }
 .logline { margin: 4px 0 0; white-space: pre-wrap; word-break: break-word; font: 600 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ot-ink-2); }
 .lang-switch button { padding: 7px 10px; }
-/* language switch: in the page header on phones, at the bottom of the nav rail/sidebar from tablet up */
-.nav-lang { display: none; }
-@container ot-shell (min-width: 640px) {
-  .header-lang { display: none; }
-  .nav-lang { display: flex; justify-content: center; padding: 4px 4px 8px; }
-  .nav-lang .lang-switch { flex-direction: column; border-radius: 18px; }
-}
+/* the nav rows are links; on wide screens the apps come after the sections */
+.nav-apps { order: 0; }
+.ot-nav__pill { position: relative; }
+.nav-badge { position: absolute; top: -3px; right: 5px; min-width: 17px; padding: 3px 4px; border-radius: var(--ot-r-pill); background: var(--ot-bad); color: #fff; font: 800 10.5px/1 var(--ot-font); text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @container ot-shell (min-width: 1024px) {
-  .nav-lang .lang-switch { flex-direction: row; border-radius: var(--ot-r-pill); }
+  .ot-nav__item { position: relative; }
+  .ot-nav__pill { position: static; }
+  .nav-badge { top: 50%; right: 12px; transform: translateY(-50%); }
 }
-/* phone tab bar: a long label ("Plus & donations") breaks into two lines instead of running into its neighbours */
-@container ot-shell (max-width: 639px) { .ot-nav__item { white-space: normal; text-align: center; overflow-wrap: anywhere; } }
+/* app filter on the Errors page: one line that scrolls sideways */
+.filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--ot-s-4)); padding: 2px var(--ot-s-4); }
+.filter { flex: none; appearance: none; border: 0; cursor: pointer; padding: 10px 14px; }
+.more { max-width: 640px; }
 /* access requests on the Users tab */
 .request { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--ot-line); min-width: 0; }
 .request__email, .request__note, .request--done { overflow-wrap: anywhere; }
