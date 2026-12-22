@@ -5,7 +5,8 @@
 //
 // Markdown subset: frontmatter (title, description, app, kind, image), # / ## / ### headings, paragraphs,
 // "- " and "1. " lists, **bold**, [links](/path). A paragraph made only of ![caption](/shots/x.webp)
-// lines becomes a screenshot gallery (one image = a single wide shot). Frontmatter `image` is og:image. A paragraph made only of **[label](url)** items
+// lines becomes a screenshot gallery (one image = a single wide shot). Frontmatter `service` (its name) adds
+// schema.org Service data for search engines. Frontmatter `image` is og:image. A paragraph made only of **[label](url)** items
 // becomes a row of buttons. A list whose items all start with **bold** becomes feature cards.
 // Internal links ("/carlog") point to the same language version of that page.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
@@ -32,9 +33,9 @@ const fill = (md, lang) => md.replace(/\{\{(\w+)\}\}/g, (_, k) => {
 })
 
 const UI = {
-  en: { apps: 'Apps', blog: 'Blog', legal: 'Legal', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refund policy', contacts: 'Contacts', home: 'Only Tools', language: 'Language' },
-  uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', home: 'Only Tools', language: 'Мова' },
-  ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', home: 'Only Tools', language: 'Язык' },
+  en: { apps: 'Apps', blog: 'Blog', legal: 'Legal', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refund policy', contacts: 'Contacts', business: 'For business', plugins: 'ChatGPT plugins', home: 'Only Tools', language: 'Language' },
+  uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', business: 'Для бізнесу', plugins: 'Плагіни ChatGPT', home: 'Only Tools', language: 'Мова' },
+  ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', business: 'Для бизнеса', plugins: 'Плагины ChatGPT', home: 'Only Tools', language: 'Язык' },
 }
 const LANG_LABEL = { en: 'EN', uk: 'UA', ru: 'RU' }
 const APP_PAGES = ['carlog', 'foodlog', 'gighunter', 'moneylog', 'assistant']
@@ -130,6 +131,17 @@ function render(md, lang) {
   return html
 }
 
+/** schema.org description of a service page; "<" is escaped so the text cannot close the script tag. */
+const serviceData = ({ url, meta }) => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: meta.service,
+  serviceType: meta.service,
+  description: meta.description,
+  url,
+  provider: { '@type': 'Organization', name: 'Only Tools', url: `${SITE}/`, email: BUSINESS.email },
+}).replace(/</g, '\\u003c')
+
 function page({ lang, path, meta, body, alternates }) {
   const ui = UI[lang]
   const url = `${SITE}${PREFIX[lang]}/${path}`
@@ -161,7 +173,7 @@ function page({ lang, path, meta, body, alternates }) {
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Only Tools">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="manifest" href="/manifest.webmanifest">${meta.service ? `\n  <script type="application/ld+json">${serviceData({ url, meta })}</script>` : ''}
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,6 +198,7 @@ ${render(fill(body, lang), lang)}        </article>
         <footer class="page-foot">
           <nav aria-label="${esc(ui.apps)}"><b>${esc(ui.apps)}</b>${link('carlog', 'CarLog')}${link('foodlog', 'FoodLog')}${link('gighunter', 'GigHunter')}${link('moneylog', 'MoneyLog')}${link('assistant', 'Assistant')}</nav>
           <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog/car-service-history', 'CarLog')}${link('blog/calorie-counting-ukrainian-products', 'FoodLog')}${link('blog/freelance-job-alerts-telegram', 'GigHunter')}</nav>
+          <nav aria-label="${esc(ui.business)}"><b>${esc(ui.business)}</b>${link('chatgpt-plugins', ui.plugins)}</nav>
           <nav aria-label="${esc(ui.legal)}"><b>${esc(ui.legal)}</b>${link('terms', ui.terms)}${link('privacy', ui.privacy)}${link('refunds', ui.refunds)}${link('contacts', ui.contacts)}</nav>
           <p class="ot-caption">© ${new Date().getFullYear()} Only Tools · onlytools.click</p>
         </footer>

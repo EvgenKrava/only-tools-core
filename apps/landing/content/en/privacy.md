@@ -15,6 +15,7 @@ This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}
 - **What you enter in the apps:** cars, service records, reminders, receipts and photos in CarLog; food entries, products, dishes, targets, height, weight and age in FoodLog; your profile, settings, Telegram bot token and Claude API key in GigHunter; your monobank personal token (stored encrypted with AWS KMS), accounts, transactions, categories, rules and budgets in MoneyLog; your Telegram bot token and, if you add it, your Anthropic API key (both stored encrypted with AWS KMS), your messages, reminders, reminder settings and the facts you ask it to remember in Assistant.
 - **Access requests:** the email, the app, your language and the note you leave in the "Request access" form. To stop spam we also count requests per network address; the address itself is stored only as a hash and for about two days.
 - **Technical data:** server logs with IP address, browser type and errors, kept for up to 30 days to keep the service secure and working.
+- **Visits:** for each app, the first and the last day you opened it and whether you have started using it (for example, added a first record). From this we count how many people come and return. We do not record pages or clicks, and we delete these dates when your Only Tools account is deleted.
 - **Payments:** monobank processes card payments for Only Tools Plus and support payments. We receive only the payment status and amount, never card details. For subscriptions monobank keeps a card token so it can renew; you can remove it on the Plus page.
 
 ## Why we use it
@@ -24,6 +25,7 @@ This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}
 - to run the AI features you use;
 - to decide on your access request and write to you about it;
 - to answer your requests and handle payments and refunds;
+- to see how many people use each app and decide what to improve;
 - to protect the service from abuse.
 
 We do not sell personal data and do not use it for advertising.

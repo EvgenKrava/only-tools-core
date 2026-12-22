@@ -42,8 +42,23 @@ data "aws_iam_policy_document" "api" {
     resources = ["arn:aws:logs:${var.region}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/*"]
   }
   statement {
-    actions   = ["dynamodb:GetItem", "dynamodb:PutItem"]
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem", "dynamodb:Scan"]
     resources = [aws_dynamodb_table.admin.arn]
+  }
+  statement {
+    # "Started using" counts: may see that a row exists in an app's table, never what is in it.
+    actions   = ["dynamodb:Query"]
+    resources = [for app in ["carlog", "gighunter", "foodlog", "moneylog", "assistant"] : "arn:aws:dynamodb:${var.region}:${data.aws_caller_identity.current.account_id}:table/${app}"]
+    condition {
+      test     = "ForAllValues:StringEquals"
+      variable = "dynamodb:Attributes"
+      values   = ["pk", "sk", "PK", "SK", "ttl"]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "dynamodb:Select"
+      values   = ["SPECIFIC_ATTRIBUTES"]
+    }
   }
 }
 

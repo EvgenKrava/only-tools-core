@@ -56,6 +56,18 @@ export async function listUsers(search?: string): Promise<User[]> {
   return Promise.all(users.map(toUser))
 }
 
+/** Every account's sub, without the per-user group lookups that listUsers does. */
+export async function listSubs(): Promise<Set<string>> {
+  const subs = new Set<string>()
+  let token: string | undefined
+  do {
+    const out = await client.send(new ListUsersCommand({ UserPoolId: POOL(), AttributesToGet: ['sub'], Limit: 60, PaginationToken: token }))
+    for (const u of out.Users ?? []) { const s = attr(u, 'sub'); if (s) subs.add(s) }
+    token = out.PaginationToken
+  } while (token)
+  return subs
+}
+
 export async function getUser(username: string): Promise<User> {
   const out = await client.send(new ListUsersCommand({ UserPoolId: POOL(), Filter: `username = "${username.replace(/"/g, '')}"`, Limit: 1 }))
   const u = out.Users?.[0]

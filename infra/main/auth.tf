@@ -11,7 +11,7 @@ locals {
   )
   default_groups = ["carlog-user", "foodlog-user"] # GigHunter, MoneyLog and Assistant are invite-only
   admin_groups   = ["platform-admin", "carlog-user", "gighunter-user", "foodlog-user", "moneylog-user", "assistant-user", "carlog-admin", "gighunter-admin", "foodlog-admin", "moneylog-admin", "assistant-admin", "games-user", "games-admin"]
-  trigger_names  = ["pre-sign-up", "post-confirmation"]
+  trigger_names  = ["pre-sign-up", "post-confirmation", "pre-token-generation"]
 }
 
 resource "aws_cognito_user_pool" "main" {
@@ -62,9 +62,13 @@ resource "aws_cognito_user_pool" "main" {
   }
 
   lambda_config {
-    pre_sign_up       = aws_lambda_function.trigger["pre-sign-up"].arn
-    post_confirmation = aws_lambda_function.trigger["post-confirmation"].arn
+    pre_sign_up          = aws_lambda_function.trigger["pre-sign-up"].arn
+    post_confirmation    = aws_lambda_function.trigger["post-confirmation"].arn
+    pre_token_generation = aws_lambda_function.trigger["pre-token-generation"].arn
   }
+
+  # Every sign-in runs this trigger, so Cognito must be allowed to call it before the pool points at it.
+  depends_on = [aws_lambda_permission.pre_token_generation]
 }
 
 resource "aws_cognito_user_group" "role" {
@@ -265,6 +269,10 @@ data "aws_iam_policy_document" "trigger" {
     actions   = ["cognito-idp:ListUsers", "cognito-idp:AdminLinkProviderForUser", "cognito-idp:AdminAddUserToGroup"]
     resources = ["arn:aws:cognito-idp:${var.region}:${data.aws_caller_identity.current.account_id}:userpool/*"]
   }
+  statement {
+    actions   = ["dynamodb:UpdateItem"]
+    resources = [aws_dynamodb_table.admin.arn]
+  }
 }
 
 resource "aws_iam_role_policy" "trigger" {
@@ -288,18 +296,29 @@ resource "aws_lambda_function" "trigger" {
       DEFAULT_GROUPS = join(",", local.default_groups)
       ADMIN_GROUPS   = join(",", local.admin_groups)
       ADMIN_EMAILS   = join(",", var.admin_emails)
+      ADMIN_TABLE    = aws_dynamodb_table.admin.name
     }
   }
   depends_on = [aws_cloudwatch_log_group.trigger]
 }
 
 resource "aws_lambda_permission" "trigger" {
-  for_each      = toset(local.trigger_names)
+  for_each      = setsubtract(local.trigger_names, ["pre-token-generation"])
   statement_id  = "AllowCognitoInvoke"
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.trigger[each.key].function_name
   principal     = "cognito-idp.amazonaws.com"
   source_arn    = aws_cognito_user_pool.main.arn
+}
+
+# Not in the loop above: it names the pools by account, not this pool's ARN, so it can exist before the pool uses it.
+resource "aws_lambda_permission" "pre_token_generation" {
+  statement_id   = "AllowCognitoInvoke"
+  action         = "lambda:InvokeFunction"
+  function_name  = aws_lambda_function.trigger["pre-token-generation"].function_name
+  principal      = "cognito-idp.amazonaws.com"
+  source_arn     = "arn:aws:cognito-idp:${var.region}:${data.aws_caller_identity.current.account_id}:userpool/*"
+  source_account = data.aws_caller_identity.current.account_id
 }
 
 # ---- values other repos read ----

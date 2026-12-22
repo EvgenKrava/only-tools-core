@@ -95,6 +95,13 @@ body { overflow: hidden; }
 .how__cta:not(:empty) { margin-top: 22px; }
 .how__cta .ot-btn { min-height: 54px; padding: 0 26px; font-size: var(--ot-t-lg); border-radius: 16px; }
 
+/* ChatGPT plugins for businesses (steps reuse .how__steps) */
+.biz__kicker { margin: 0 0 8px; font: 800 var(--ot-t-sm)/1.2 var(--ot-font); color: var(--ot-mut); }
+.biz .section-title { margin-bottom: 14px; }
+.biz__text { max-width: 64ch; margin-bottom: 24px; }
+.biz__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+.biz__cta .ot-text { flex: 1 1 260px; max-width: 52ch; }
+
 /* Plus teaser: plum card */
 .plus-teaser { display: grid; gap: 18px; padding: clamp(24px, 4vw, 40px); border-radius: 32px; background: #2a2140; color: #fff8f1; align-items: center; position: relative; overflow: hidden; isolation: isolate; }
 .plus-teaser::after { content: ""; position: absolute; z-index: -1; width: 320px; height: 320px; right: -80px; top: -120px; border-radius: 50%; background: radial-gradient(circle, rgba(123, 92, 255, .55), transparent 70%); }
