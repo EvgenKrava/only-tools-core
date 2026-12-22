@@ -13,7 +13,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { shotSrc } from '../apps/landing/public/i18n.js'
-import { PAYMENTS, siteNav, withSiteNav } from './site-nav.mjs'
+import { T } from '../apps/landing/public/copy.js'
+import { APPS, NAV_SCRIPT, PAYMENTS, siteNav, withSiteNav } from './site-nav.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CONTENT = join(ROOT, 'apps/landing/content')
@@ -38,7 +39,6 @@ const UI = {
   uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', business: 'Для бізнесу', plugins: 'Плагіни ChatGPT', home: 'Only Tools' },
   ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', business: 'Для бизнеса', plugins: 'Плагины ChatGPT', home: 'Only Tools' },
 }
-const APP_PAGES = ['carlog', 'foodlog', 'gighunter', 'moneylog', 'assistant']
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
@@ -166,7 +166,6 @@ function page({ lang, path, meta, body, alternates }) {
   const app = meta.app || 'hub'
   const hreflang = LANGS.filter((l) => alternates.includes(l))
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${PREFIX[l]}/${path}">`).join('\n  ')
-  const home = '/'
   const link = (p, label) => `<a href="${PREFIX[lang]}/${p}">${esc(label)}</a>`
   return `<!doctype html>
 <html lang="${lang}" data-app="${esc(app)}">
@@ -203,17 +202,14 @@ function page({ lang, path, meta, body, alternates }) {
 <body class="ot-root page page--${esc(meta.kind || 'page')}">
 <div class="ot-shell">
   <div class="ot-layout">
-    ${siteNav(lang, APP_PAGES.includes(path) ? path : null)}
+    ${siteNav(lang, path)}
     <main class="ot-main">
-      <header class="ot-header">
-        <a class="ot-brand" href="${home}"><span class="ot-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Only Tools</a>
-      </header>
       <div class="ot-content">
         <article class="page-body">
 ${render(fill(body, lang), lang)}        </article>
         <footer class="page-foot">
-          <nav aria-label="${esc(ui.apps)}"><b>${esc(ui.apps)}</b>${link('carlog', 'CarLog')}${link('foodlog', 'FoodLog')}${link('gighunter', 'GigHunter')}${link('moneylog', 'MoneyLog')}${link('assistant', 'Assistant')}</nav>
-          <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog/car-service-history', 'CarLog')}${link('blog/calorie-counting-ukrainian-products', 'FoodLog')}${link('blog/freelance-job-alerts-telegram', 'GigHunter')}</nav>
+          <nav aria-label="${esc(ui.apps)}"><b>${esc(ui.apps)}</b>${APPS.map((a) => link(a.id, a.name)).join('')}</nav>
+          <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog/car-service-history', T[lang]['foot.b1'])}${link('blog/calorie-counting-ukrainian-products', T[lang]['foot.b2'])}${link('blog/freelance-job-alerts-telegram', T[lang]['foot.b3'])}</nav>
           <nav aria-label="${esc(ui.business)}"><b>${esc(ui.business)}</b>${link('chatgpt-plugins', ui.plugins)}</nav>
           <nav aria-label="${esc(ui.legal)}"><b>${esc(ui.legal)}</b>${link('terms', ui.terms)}${link('privacy', ui.privacy)}${link('refunds', ui.refunds)}${link('contacts', ui.contacts)}</nav>
           <p class="ot-caption">© ${new Date().getFullYear()} Only Tools · onlytools.click</p>
@@ -222,6 +218,7 @@ ${render(fill(body, lang), lang)}        </article>
     </main>
   </div>
 </div>
+${NAV_SCRIPT}
 </body>
 </html>
 `
@@ -236,6 +233,15 @@ for (const lang of LANGS) {
     if (!pages.has(path)) pages.set(path, {})
     pages.get(path)[lang] = parse(file)
   }
+}
+
+// The home page's texts live in copy.js: the English ones go into the HTML, so it reads well before the script runs.
+const homeFile = join(OUT, 'index.html')
+if (existsSync(homeFile)) {
+  writeFileSync(homeFile, readFileSync(homeFile, 'utf8').replace(/(<(\w+)\b[^>]*\sdata-t="([^"]+)"[^>]*>)(?=<\/\2>)/g, (tag, _all, _name, key) => {
+    if (!T.en[key]) throw new Error(`copy.js has no text ${key}`)
+    return tag + esc(T.en[key])
+  }))
 }
 
 // The hand-written home page and /plus/ get the same shared nav as the generated pages.
