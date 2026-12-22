@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from './auth'
+import { Icon } from './icons'
 import { LangSwitch, LOCALE, useT } from './i18n'
 
 interface Snapshot {
@@ -24,6 +25,7 @@ const ACCENT: Record<string, string> = { core: 'hub', carlog: 'car', gighunter: 
 /** The apps being developed come first; the rest are kept for personal use. */
 const FOCUS = ['carlog', 'moneylog']
 const STARTED = { carlog: 'startedCarlog', gighunter: 'startedGighunter', foodlog: 'startedFoodlog', moneylog: 'startedMoneylog', assistant: 'startedAssistant' } as const
+const percent = (part: number, whole: number) => `${Math.round((part / whole) * 100)}%`
 const usd = (n: number) => `$${n.toFixed(2)}`
 
 function Bars({ values, highlightLast = false, label }: { values: number[]; highlightLast?: boolean; label: string }) {
@@ -105,28 +107,34 @@ export function Overview() {
         <h2 className="ot-h3" style={{ marginTop: 8 }}>{t('people')}</h2>
         {!snap.people ? <p className="ot-text">{t('peopleMissing')}</p> : (
           <>
-            <p className="ot-caption">
-              {snap.people.since
-                ? t('peopleSince', { date: new Date(`${snap.people.since}T12:00:00Z`).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }) })
-                : t('peopleNone')} {t('peopleHint')}
-            </p>
-            <div className="ot-grid">
+            <div className="tg-group">
               {[...snap.apps].sort((x, y) => Number(FOCUS.includes(y.id)) - Number(FOCUS.includes(x.id))).map((a) => {
                 const p = snap.people!.byApp[a.id]
                 if (!p) return null
+                const cell = (value: string, label: string, share?: string) => (
+                  <div><b>{value}{share && <em>{share}</em>}</b><span>{label}</span></div>
+                )
                 return (
-                  <div key={a.id} className="ot-card" data-app={ACCENT[a.id]}>
-                    <h3 className="ot-h3">{a.name}</h3>
-                    <div className="people">
-                      <Stat value={num(p.came)} unit={t('came')} />
-                      <Stat value={num(p.started)} unit={t('started')} />
-                      <Stat value={p.couldReturn ? num(p.returned) : '—'} unit={p.couldReturn ? t('returned', { n: num(p.couldReturn) }) : t('returnedEarly')} />
+                  <div key={a.id} className="tg-row" data-app={ACCENT[a.id]}>
+                    <span className="tg-row__icon"><Icon name={a.id} /></span>
+                    <div className="tg-row__body">
+                      <h3>{a.name}</h3>
+                      <p>{t(STARTED[a.id as keyof typeof STARTED])}</p>
+                      <div className="tg-row__nums">
+                        {cell(num(p.came), t('came'))}
+                        {cell(num(p.started), t('started'), p.came ? percent(p.started, p.came) : undefined)}
+                        {cell(p.couldReturn ? t('ofN', { v: num(p.returned), n: num(p.couldReturn) }) : '—', t('returned'))}
+                      </div>
                     </div>
-                    <span className="ot-caption">{t(STARTED[a.id as keyof typeof STARTED])}</span>
                   </div>
                 )
               })}
             </div>
+            <p className="tg-note">
+              {snap.people.since
+                ? t('peopleSince', { date: new Date(`${snap.people.since}T12:00:00Z`).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\.$/, '') })
+                : t('peopleNone')} {t('peopleHint')}
+            </p>
           </>
         )}
 

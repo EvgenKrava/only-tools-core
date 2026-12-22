@@ -16,9 +16,20 @@ button.ot-row { appearance: none; border: 0; width: 100%; text-align: left; font
 /* a long title (e.g. an e-mail on the user page) is cut with "…", it must not push the header wider than the phone */
 .header-title { min-width: 0; flex-wrap: nowrap; }
 .header-title > h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.people .ot-stat { min-width: 0; }
-.people .ot-stat__unit { font-size: var(--ot-t-xs); overflow-wrap: anywhere; }
+/* Telegram-style grouped list: one surface, inset hairlines, solid icon squares, the explanation in grey below */
+.tg-group { background: var(--ot-surface); border-radius: var(--ot-r-lg); overflow: hidden; }
+.tg-row { display: flex; gap: 12px; padding-left: 14px; }
+.tg-row__icon { width: 32px; height: 32px; margin-top: 12px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--ot-accent); color: #fff; }
+.tg-row__icon .ot-icon { width: 20px; height: 20px; }
+.tg-row__body { flex: 1; min-width: 0; padding: 11px 14px 12px 0; }
+.tg-row + .tg-row .tg-row__body { border-top: 1px solid var(--ot-line); }
+.tg-row h3 { margin: 0; font-size: var(--ot-t-md); font-weight: 800; line-height: 1.25; }
+.tg-row p { margin: 1px 0 0; font-size: var(--ot-t-sm); font-weight: 600; line-height: 1.35; color: var(--ot-mut); }
+.tg-row__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tg-row__nums b { display: block; font-size: var(--ot-t-lg); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tg-row__nums em { margin-left: 5px; font-style: normal; font-size: var(--ot-t-xs); color: var(--ot-good); }
+.tg-row__nums span { font-size: var(--ot-t-xs); font-weight: 600; color: var(--ot-mut); }
+.tg-note { margin: 0; padding: 0 14px; font-size: var(--ot-t-sm); font-weight: 600; line-height: 1.4; color: var(--ot-mut); }
 .logline { margin: 4px 0 0; white-space: pre-wrap; word-break: break-word; font: 600 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ot-ink-2); }
 .lang-switch button { padding: 7px 10px; }
 /* language switch: in the page header on phones, at the bottom of the nav rail/sidebar from tablet up */
