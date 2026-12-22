@@ -40,6 +40,11 @@ variable "dev_origins" {
   type        = list(string)
   default     = ["http://localhost:5173"]
 }
+variable "carlog_chatgpt_callback_urls" {
+  description = "Where ChatGPT takes the user back after sign-in. Replace with the exact URL its connection page shows (https://chatgpt.com/connector/oauth/<id>)."
+  type        = list(string)
+  default     = ["https://chatgpt.com/connector_platform_oauth_redirect"]
+}
 variable "payments_enabled" {
   description = "Take new Plus payments and donations. Paused by the owner on 2026-11-27 until monobank production works."
   type        = bool
