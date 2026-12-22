@@ -5,7 +5,7 @@ kind: legal
 ---
 # Privacy policy
 
-Effective date: 18 November 2026.
+Effective date: 22 December 2026.
 
 This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}} ("we"), handles personal data in the Only Tools apps at onlytools.click: CarLog, FoodLog, GigHunter, MoneyLog and Assistant. We follow the Law of Ukraine "On Personal Data Protection" and, for users in the EU, the GDPR.
 
