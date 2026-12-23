@@ -40,6 +40,10 @@ A plugin, also called a ChatGPT app, lets ChatGPT work with your service. A cust
 
 ## Questions
 
+### What if I have no app or site yet?
+
+Start with a small app for your customers, and connect ChatGPT later. We build a pilot in 3 working days. [See the app pilot](/pilot).
+
 ### Do I need an API?
 
 It helps, but it is not required. If your site has no API, we build the part the plugin needs.

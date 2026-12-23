@@ -54,8 +54,8 @@ function render() {
   const column = (key, links) => `<nav aria-label="${esc(t(key))}"><b>${esc(t(key))}</b>${links.join('')}</nav>`
   $('foot').innerHTML = `
     ${column('foot.apps', apps.map((a) => link(`${pre}/${a.id}`, a.name)))}
-    ${column('foot.blog', [link(`${pre}/blog/car-service-history`, t('foot.b1')), link(`${pre}/blog/calorie-counting-ukrainian-products`, t('foot.b2'))])}
-    ${column('foot.business', [link(`${pre}/chatgpt-plugins`, t('foot.plugins'))])}
+    ${column('foot.blog', [link(`${pre}/blog`, t('foot.all')), link(`${pre}/blog/car-service-history`, t('foot.b1')), link(`${pre}/blog/calorie-counting-ukrainian-products`, t('foot.b2'))])}
+    ${column('foot.business', [link(`${pre}/pilot`, t('foot.pilot')), link(`${pre}/chatgpt-plugins`, t('foot.plugins'))])}
     ${column('foot.legal', ['terms', 'privacy', 'refunds', 'contacts'].map((p) => link(`${pre}/${p}`, t(`foot.${p}`))))}
     <p class="ot-caption">© ${new Date().getFullYear()} Only Tools · onlytools.click</p>`
 

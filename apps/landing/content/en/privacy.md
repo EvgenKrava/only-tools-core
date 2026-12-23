@@ -5,7 +5,7 @@ kind: legal
 ---
 # Privacy policy
 
-Effective date: 22 December 2026.
+Effective date: 23 December 2026.
 
 This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}} ("we"), handles personal data in the Only Tools apps at onlytools.click: CarLog, FoodLog and MoneyLog. We follow the Law of Ukraine "On Personal Data Protection" and, for users in the EU, the GDPR.
 
@@ -14,6 +14,7 @@ This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}
 - **Account:** email address, name if you give it, and the sign-in method (password or Google). Passwords are stored by Amazon Cognito as salted hashes; we never see them.
 - **What you enter in the apps:** cars, service records, reminders, receipts and photos in CarLog; food entries, products, dishes, targets, height, weight and age in FoodLog; your monobank personal token (stored encrypted), accounts, transactions, categories, rules and budgets in MoneyLog.
 - **Access requests:** the email, the app, your language and the note you leave in the "Request access" form. To stop spam we also count requests per network address; the address itself is stored only as a hash and for about two days.
+- **Business enquiries:** the task, the business name or link and the contact you leave in the form on the pilot page. We use them only to answer you and count requests per network address in the same way.
 - **Technical data:** server logs with IP address, browser type and errors, kept for up to 30 days to keep the service secure and working.
 - **Visits:** for each app, the first and the last day you opened it and whether you have started using it (for example, added a first record). From this we count how many people come and return. We do not record pages or clicks, and we delete these dates when your Only Tools account is deleted.
 - **Payments:** monobank processes card payments for Only Tools Plus and support payments. We receive only the payment status and amount, never card details. For subscriptions monobank keeps a card token so it can renew; you can remove it on the Plus page.
@@ -46,7 +47,7 @@ We use only what the apps need to work: sign-in tokens in your browser's storage
 
 ## How long we keep it
 
-Your data stays until you delete it or your account. Access requests are deleted 90 days after you send them, or earlier if we decline them or you ask us to. After you delete your account, the data is erased from the live database right away and from backups within 35 days.
+Your data stays until you delete it or your account. Access requests and business enquiries are deleted 90 days after you send them, or earlier if we decline them or you ask us to. After you delete your account, the data is erased from the live database right away and from backups within 35 days.
 
 ## Your rights
 

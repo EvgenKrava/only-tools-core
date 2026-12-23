@@ -4,6 +4,7 @@ import { Icon } from './icons'
 import { APPS, type User } from './types'
 import { LOCALE, useT } from './i18n'
 import { AccessRequests } from './AccessRequests'
+import { Leads } from './Leads'
 import { BackHeader } from './parts'
 import { Link, navigate } from './router'
 
@@ -29,6 +30,10 @@ export function Users({ me, id, onWaiting }: { me: SessionUser; id: string | nul
   // The open person when they are not in the loaded list: opened by address, or outside the current search.
   const [single, setSingle] = useState<User | null>(null)
   const { t } = useT()
+  // The number on the Users tab: enquiries plus access requests. It changes once both lists are loaded.
+  const [leads, setLeads] = useState<number | null>(null)
+  const [requests, setRequests] = useState<number | null>(null)
+  useEffect(() => { if (leads !== null && requests !== null) onWaiting(leads + requests) }, [leads, requests, onWaiting])
 
   const load = useCallback(async (q = '') => {
     setError('')
@@ -58,7 +63,8 @@ export function Users({ me, id, onWaiting }: { me: SessionUser; id: string | nul
         <Link className="ot-btn ot-btn--sm" to="/users/invite"><Icon name="plus" />{t('invite')}</Link>
       </header>
       <div className="ot-content">
-        <AccessRequests onWaiting={onWaiting} onApproved={() => load(search.trim())} />
+        <Leads onCount={setLeads} />
+        <AccessRequests onWaiting={setRequests} onApproved={() => load(search.trim())} />
         <label className="ot-search">
           <Icon name="search" />
           <input className="ot-input" placeholder={t('searchEmail')} value={search} onChange={(e) => setSearch(e.target.value)} />
