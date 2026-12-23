@@ -1,13 +1,13 @@
 ---
 title: What it costs to host a small app | Only Tools
-description: The whole AWS bill for onlytools.click in November was $3.09. Why it is so low, what I removed and what makes it grow.
+description: My whole AWS bill for November was $3.11. Why it is so low, what I removed and what makes it grow.
 app: gig
 kind: post
 date: 2026-12-23
 ---
 # What it costs to host a small app
 
-In November 2026 the whole AWS bill for onlytools.click was $3.09. That covers the site, the shared sign-in and several apps. There are not many users yet, and this is exactly the stage this setup is for.
+In November 2026 my whole AWS bill was $3.11, tax included. That covers the onlytools.click site, the shared sign-in and several apps, plus $0.36 for another project of mine. There are not many users yet, and this is exactly the stage this setup is for.
 
 ## Why it is so low
 
