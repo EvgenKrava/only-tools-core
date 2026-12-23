@@ -11,6 +11,8 @@ const ICON = {
   food: '<path d="M12 21c-5 0-8-4-8-9 0-3 2-5 4-5 1.5 0 2.5.7 4 .7S14.5 7 16 7c2 0 4 2 4 5 0 5-3 9-8 9z"/><path d="M12 7c0-2 1-4 3-4"/>',
   star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
   business: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  chat: '<path d="M4 5h16v11H10l-4 4v-4H4z"/>',
+  blog: '<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',
   admin: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/>',
 }
@@ -20,7 +22,10 @@ const LABEL = {
   apps: { en: 'Apps', uk: 'Застосунки', ru: 'Приложения' },
   menu: { en: 'Menu', uk: 'Меню', ru: 'Меню' },
   business: { en: 'For business', uk: 'Для бізнесу', ru: 'Для бизнеса' },
-  businessText: { en: 'ChatGPT plugins', uk: 'Плагіни ChatGPT', ru: 'Плагины ChatGPT' },
+  pilot: { en: 'An app for your business', uk: 'Застосунок для бізнесу', ru: 'Приложение для бизнеса' },
+  pilotText: { en: 'A pilot in 3 days', uk: 'Пілот за 3 дні', ru: 'Пилот за 3 дня' },
+  plugins: { en: 'ChatGPT plugins', uk: 'Плагіни ChatGPT', ru: 'Плагины ChatGPT' },
+  blog: { en: 'Blog', uk: 'Блог', ru: 'Блог' },
   faq: { en: 'Questions', uk: 'Запитання', ru: 'Вопросы' },
   account: { en: 'Account and language', uk: 'Акаунт і мова', ru: 'Аккаунт и язык' },
   admin: { en: 'Admin panel', uk: 'Адмін-панель', ru: 'Админ-панель' },
@@ -51,7 +56,9 @@ export function siteNav(lang = 'en', active = null) {
           <div class="menu__panel">
             <div class="menu__group">${apps}</div>
             <div class="menu__group menu__narrow">
-              ${row('/#business', 'business', 'hub', say(LABEL.business), LABEL.businessText)}
+              ${row(`${PREFIX[lang]}/pilot`, 'business', 'hub', say(LABEL.pilot), LABEL.pilotText, ` data-path="/pilot"${on('pilot')}`)}
+              ${row(`${PREFIX[lang]}/chatgpt-plugins`, 'chat', 'hub', say(LABEL.plugins), null, ` data-path="/chatgpt-plugins"${on('chatgpt-plugins')}`)}
+              ${row(`${PREFIX[lang]}/blog`, 'blog', 'hub', say(LABEL.blog), null, ` data-path="/blog"${on('blog')}`)}
               ${row('/#faq', 'help', 'hub', say(LABEL.faq))}
               ${PAYMENTS ? row('/plus/', 'star', 'hub', 'Only Tools Plus', null, on('plus')) : ''}
               ${row('/#account', 'user', 'hub', say(LABEL.account))}
@@ -59,7 +66,8 @@ export function siteNav(lang = 'en', active = null) {
             <div class="menu__group" data-admin hidden>${row('/admin', 'admin', 'hub', say(LABEL.admin))}</div>
           </div>
         </details>
-        <a class="site-head__link menu__wide" href="/#business"${on('chatgpt-plugins')}>${say(LABEL.business)}</a>
+        <a class="site-head__link menu__wide" href="${PREFIX[lang]}/pilot" data-path="/pilot"${on('pilot')}>${say(LABEL.business)}</a>
+        <a class="site-head__link menu__wide" href="${PREFIX[lang]}/blog" data-path="/blog"${on('blog')}>${say(LABEL.blog)}</a>
         <a class="site-head__link menu__wide" href="/#faq">${say(LABEL.faq)}</a>
         ${PAYMENTS ? `<a class="site-head__link menu__wide" href="/plus/"${on('plus')}>Plus</a>` : ''}
         <a class="site-head__link menu__wide" href="/admin" data-admin hidden>${say(LABEL.admin)}</a>

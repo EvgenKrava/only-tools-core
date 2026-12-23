@@ -3,6 +3,7 @@ title: How to count calories and macros when your app doesn't know the food | On
 description: Popular calorie counters often miss local products. How to work out your target, log food fast and not give up after a week.
 app: food
 kind: post
+date: 2026-11-18
 ---
 # How to count calories and macros when your app doesn't know the food
 

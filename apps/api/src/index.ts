@@ -2,6 +2,7 @@ import type { APIGatewayProxyEventV2WithJWTAuthorizer, APIGatewayProxyResultV2 }
 import * as cognito from './cognito'
 import { deleteRequest, getRequest, isInviteApp, listRequests } from './access'
 import { approve } from './approve'
+import { deleteLead, listLeads } from './leads'
 import { buildSnapshot, loadSnapshot, saveSnapshot } from './stats'
 import { alarms, recentErrors } from './errors'
 import { APPS, PLATFORM_ADMIN, ROLES, HttpError, assertCanChange, isRole, parseGroups } from './roles'
@@ -68,6 +69,13 @@ async function route(event: Event): Promise<APIGatewayProxyResultV2> {
     if (!isInviteApp(body.app) || !email) throw new HttpError(400, 'Unknown request')
     if (path === '/access/approve') return json(200, await approve(await getRequest(body.app, email)))
     await deleteRequest(body.app, email)
+    return json(200, { ok: true })
+  }
+
+  if (method === 'GET' && path === '/leads') return json(200, { leads: await listLeads() })
+  if (method === 'POST' && path === '/leads/delete') {
+    if (typeof body.id !== 'string' || !body.id) throw new HttpError(400, 'Unknown enquiry')
+    await deleteLead(body.id)
     return json(200, { ok: true })
   }
 

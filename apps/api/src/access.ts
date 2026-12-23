@@ -53,10 +53,10 @@ function expandV6(ip: string): string[] {
   return groups.map((g) => g.replace(/^0+(?=.)/, ''))
 }
 
-// ---- storage: one table, pk = REQ | TOTAL | RATE ----
-const ddb = new DynamoDBClient({})
-const TABLE = () => process.env.ACCESS_TABLE!
-const s = (v: string): AttributeValue => ({ S: v })
+// ---- storage: one table, pk = REQ | TOTAL | RATE | LEAD (leads.ts) ----
+export const ddb = new DynamoDBClient({})
+export const TABLE = () => process.env.ACCESS_TABLE!
+export const s = (v: string): AttributeValue => ({ S: v })
 const reqKey = (app: string, email: string) => ({ pk: s('REQ'), sk: s(`${app}#${email}`) })
 const isConditionFail = (e: unknown) => (e as { name?: string }).name === 'ConditionalCheckFailedException'
 
@@ -93,7 +93,7 @@ const toRequest = (i: Record<string, AttributeValue>): AccessRequest => ({
   status: i.status!.S as AccessRequest['status'], createdAt: i.createdAt!.S!, decidedAt: i.decidedAt?.S,
 })
 
-async function queryAll(pk: string) {
+export async function queryAll(pk: string) {
   const items: Record<string, AttributeValue>[] = []
   let start: Record<string, AttributeValue> | undefined
   do {

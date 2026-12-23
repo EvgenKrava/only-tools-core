@@ -53,7 +53,8 @@ function Shell({ me }: { me: SessionUser }) {
 
   // The number on the Users tab. It is only a hint, so a failure stays silent here; the Users page shows it.
   useEffect(() => {
-    api<{ requests: { status: string }[] }>('/access').then((d) => setWaiting(d.requests.filter((r) => r.status === 'new').length)).catch(() => {})
+    Promise.all([api<{ requests: { status: string }[] }>('/access'), api<{ leads: unknown[] }>('/leads')])
+      .then(([a, l]) => setWaiting(a.requests.filter((r) => r.status === 'new').length + l.leads.length)).catch(() => {})
   }, [])
   useEffect(() => { if (!tab) navigate('/', { replace: true }) }, [tab])
   useEffect(() => { document.title = `${tab ? t(tab) : 'Admin'} · Only Tools` }, [tab, t])

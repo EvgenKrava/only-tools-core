@@ -104,6 +104,37 @@ describe('POST /api/access', () => {
   })
 })
 
+describe('POST /api/access from the pilot page', () => {
+  const lead = { kind: 'pilot', task: ' Repair orders ', business: '@shop', contact: '+380 00 000 00 00', lang: 'uk' }
+  const leads = () => [...items.entries()].filter(([k]) => k.startsWith('LEAD/')).map(([, v]) => v)
+
+  it('saves the enquiry for 90 days and sends a notice without the contact or the task', async () => {
+    expect((await post(lead)).statusCode).toBe(201)
+    expect(leads()).toHaveLength(1)
+    expect(leads()[0]).toMatchObject({ task: { S: 'Repair orders' }, contact: { S: '+380 00 000 00 00' }, lang: { S: 'uk' } })
+    expect(Number(leads()[0].ttl.N) - Date.now() / 1000).toBeCloseTo(90 * 86_400, -2)
+    expect(published).toHaveLength(1)
+    expect(JSON.stringify(published)).not.toMatch(/380|Repair/)
+  })
+  it('needs a task and a contact, and drops bots', async () => {
+    expect((await post({ ...lead, task: ' ' })).statusCode).toBe(400)
+    expect((await post({ ...lead, contact: 'a' })).statusCode).toBe(400)
+    expect((await post({ ...lead, website: 'x' })).statusCode).toBe(201)
+    expect(leads()).toHaveLength(0)
+  })
+  it('has its own limits: a full access form does not block enquiries', async () => {
+    for (let i = 0; i <= LIMITS.perIp; i++) await post({ app: 'moneylog', email: `a${i}@example.com` })
+    expect((await post(lead)).statusCode).toBe(201)
+    for (let i = 1; i < LIMITS.perIp; i++) await post(lead)
+    expect((await post(lead)).statusCode).toBe(429)
+  })
+  it('still succeeds when the notice fails', async () => {
+    vi.spyOn(SNSClient.prototype, 'send').mockRejectedValue(new Error('down') as never)
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect((await post(lead)).statusCode).toBe(201)
+  })
+})
+
 describe('approve', () => {
   const request: AccessRequest = { app: 'moneylog', email: 'ann@example.com', note: '', lang: 'uk', status: 'new', createdAt: '2026-12-22T00:00:00Z' }
   const calls: { name: string; input: any }[] = []

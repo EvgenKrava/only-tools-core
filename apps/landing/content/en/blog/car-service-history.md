@@ -3,6 +3,7 @@ title: How to keep a car service history (and stop losing receipts) | Only Tools
 description: Paper service books get lost and phone notes get messy. What to record after every service, and how mileage reminders save you money.
 app: car
 kind: post
+date: 2026-11-18
 ---
 # How to keep a car service history (and stop losing receipts)
 

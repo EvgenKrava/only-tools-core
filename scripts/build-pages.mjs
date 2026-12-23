@@ -8,12 +8,15 @@
 // lines becomes a screenshot gallery (one image = a single wide shot). Frontmatter `service` (its name) adds
 // schema.org Service data for search engines. Frontmatter `image` is og:image. A paragraph made only of **[label](url)** items
 // becomes a row of buttons. A list whose items all start with **bold** becomes feature cards.
+// Blocks starting with ":::": facts ("value | label" lines), columns (two titled lists), demo and lead-form
+// (scripts/pilot-parts.mjs). Posts (kind: post) need a `date`; /blog lists them, newest first.
 // Internal links ("/carlog") point to the same language version of that page.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { shotSrc } from '../apps/landing/public/i18n.js'
 import { T } from '../apps/landing/public/copy.js'
+import { demo, leadForm } from './pilot-parts.mjs'
 import { APPS, NAV_SCRIPT, PAYMENTS, siteNav, withSiteNav } from './site-nav.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -35,9 +38,9 @@ const fill = (md, lang) => md.replace(/\{\{(\w+)\}\}/g, (_, k) => {
 })
 
 const UI = {
-  en: { apps: 'Apps', blog: 'Blog', legal: 'Legal', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refund policy', contacts: 'Contacts', business: 'For business', plugins: 'ChatGPT plugins', home: 'Only Tools' },
-  uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', business: 'Для бізнесу', plugins: 'Плагіни ChatGPT', home: 'Only Tools' },
-  ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', business: 'Для бизнеса', plugins: 'Плагины ChatGPT', home: 'Only Tools' },
+  en: { apps: 'Apps', blog: 'Blog', legal: 'Legal', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refund policy', contacts: 'Contacts', business: 'For business', pilot: 'App pilot in 3 days', plugins: 'ChatGPT plugins', allPosts: 'All posts', blogTitle: 'Only Tools blog', blogText: 'What we build, why we build it that way and what it costs.', home: 'Only Tools' },
+  uk: { apps: 'Застосунки', blog: 'Блог', legal: 'Документи', terms: 'Умови використання', privacy: 'Політика конфіденційності', refunds: 'Повернення коштів', contacts: 'Контакти', business: 'Для бізнесу', pilot: 'Пілот застосунку за 3 дні', plugins: 'Плагіни ChatGPT', allPosts: 'Усі дописи', blogTitle: 'Блог Only Tools', blogText: 'Що ми робимо, чому саме так і скільки це коштує.', home: 'Only Tools' },
+  ru: { apps: 'Приложения', blog: 'Блог', legal: 'Документы', terms: 'Условия использования', privacy: 'Политика конфиденциальности', refunds: 'Возврат средств', contacts: 'Контакты', business: 'Для бизнеса', pilot: 'Пилот приложения за 3 дня', plugins: 'Плагины ChatGPT', allPosts: 'Все записи', blogTitle: 'Блог Only Tools', blogText: 'Что мы делаем, почему именно так и сколько это стоит.', home: 'Only Tools' },
 }
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -58,6 +61,7 @@ function parse(file) {
     return [l.slice(0, i).trim(), l.slice(i + 1).trim()]
   }))
   for (const k of ['title', 'description']) if (!meta[k]) throw new Error(`${file}: no ${k}`)
+  if (meta.kind === 'post' && !/^\d{4}-\d\d-\d\d$/.test(meta.date ?? '')) throw new Error(`${file}: a post needs a date (YYYY-MM-DD)`)
   if (/ПРОВЕРИТЬ/.test(raw)) throw new Error(`${file}: unresolved [ПРОВЕРИТЬ]`)
   return { meta, body: m[2] }
 }
@@ -86,6 +90,25 @@ function inline(text, lang) {
     })
 }
 
+/** Blocks such as ":::facts": the name, then its lines. */
+function special(name, lines, lang) {
+  if (name === 'demo') return demo(lang)
+  if (name === 'lead-form') return leadForm(lang, BUSINESS.email, localHref('/privacy', lang))
+  if (name === 'facts') {
+    return `<dl class="facts">${lines.map((l) => l.split(' | ')).map(([v, label]) => `<div><dt>${inline(label, lang)}</dt><dd>${inline(v, lang)}</dd></div>`).join('')}</dl>\n`
+  }
+  if (name === 'columns') {
+    // Two lists; the second starts at its title, "Not included".
+    const cut = lines.findIndex((l) => /^(Not included|Не входить|Не входит)$/.test(l))
+    if (cut < 1) throw new Error(':::columns needs a second title')
+    return `<div class="columns">${[lines.slice(0, cut), lines.slice(cut)].map(([title, ...items]) =>
+      `<section><h3>${inline(title, lang)}</h3><ul>${items.map((i) => `<li>${inline(i, lang)}</li>`).join('')}</ul></section>`).join('')}</div>\n`
+  }
+  throw new Error(`unknown block :::${name}`)
+}
+
+const niceDate = (d, lang) => new Date(`${d}T12:00:00Z`).toLocaleDateString({ en: 'en-GB', uk: 'uk-UA', ru: 'ru-RU' }[lang], { day: 'numeric', month: 'long', year: 'numeric' })
+
 function render(md, lang) {
   const blocks = md.trim().split(/\n{2,}/)
   let html = ''
@@ -93,6 +116,7 @@ function render(md, lang) {
   let firstGallery = true
   for (const b of blocks) {
     const lines = b.split('\n')
+    if (lines[0].startsWith(':::')) { html += special(lines[0].slice(3).trim(), lines.slice(1), lang); continue }
     const h = b.match(/^(#{1,3}) (.+)$/)
     if (h && lines.length === 1) {
       const level = h[1].length
@@ -162,7 +186,7 @@ const langRedirect = (lang, path, alternates) => `<script>
     })()
   </script>`
 
-function page({ lang, path, meta, body, alternates }) {
+function page({ lang, path, meta, body, html, alternates }) {
   const ui = UI[lang]
   const url = `${SITE}${PREFIX[lang]}/${path}`
   const app = meta.app || 'hub'
@@ -184,7 +208,7 @@ function page({ lang, path, meta, body, alternates }) {
   <meta property="og:title" content="${esc(meta.title)}">
   <meta property="og:description" content="${esc(meta.description)}">
   <meta property="og:url" content="${url}">${meta.image ? `\n  <meta property="og:image" content="${SITE}${esc(shot(meta.image, lang))}">\n  <meta name="twitter:card" content="summary_large_image">` : ''}
-  <meta property="og:site_name" content="Only Tools">
+${meta.date ? `  <meta property="article:published_time" content="${meta.date}">\n` : ''}  <meta property="og:site_name" content="Only Tools">
   <meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17141f" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
@@ -199,7 +223,7 @@ function page({ lang, path, meta, body, alternates }) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="/only-tools.css">
   <link rel="stylesheet" href="/landing.css">
-  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/pages.css">${meta.kind === 'sales' || meta.kind === 'blog' ? '\n  <link rel="stylesheet" href="/pilot.css">' : ''}
 </head>
 <body class="ot-root page page--${esc(meta.kind || 'page')}">
 <div class="ot-shell">
@@ -208,11 +232,11 @@ function page({ lang, path, meta, body, alternates }) {
     <main class="ot-main">
       <div class="ot-content">
         <article class="page-body">
-${render(fill(body, lang), lang)}        </article>
+${html ?? render(fill(body, lang), lang)}${meta.date ? `<p class="post-date"><time datetime="${meta.date}">${niceDate(meta.date, lang)}</time></p>\n` : ''}        </article>
         <footer class="page-foot">
           <nav aria-label="${esc(ui.apps)}"><b>${esc(ui.apps)}</b>${APPS.map((a) => link(a.id, a.name)).join('')}</nav>
-          <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog/car-service-history', T[lang]['foot.b1'])}${link('blog/calorie-counting-ukrainian-products', T[lang]['foot.b2'])}</nav>
-          <nav aria-label="${esc(ui.business)}"><b>${esc(ui.business)}</b>${link('chatgpt-plugins', ui.plugins)}</nav>
+          <nav aria-label="${esc(ui.blog)}"><b>${esc(ui.blog)}</b>${link('blog', ui.allPosts)}${link('blog/car-service-history', T[lang]['foot.b1'])}${link('blog/calorie-counting-ukrainian-products', T[lang]['foot.b2'])}</nav>
+          <nav aria-label="${esc(ui.business)}"><b>${esc(ui.business)}</b>${link('pilot', ui.pilot)}${link('chatgpt-plugins', ui.plugins)}</nav>
           <nav aria-label="${esc(ui.legal)}"><b>${esc(ui.legal)}</b>${link('terms', ui.terms)}${link('privacy', ui.privacy)}${link('refunds', ui.refunds)}${link('contacts', ui.contacts)}</nav>
           <p class="ot-caption">© ${new Date().getFullYear()} Only Tools · onlytools.click</p>
         </footer>
@@ -220,7 +244,7 @@ ${render(fill(body, lang), lang)}        </article>
     </main>
   </div>
 </div>
-${NAV_SCRIPT}
+${NAV_SCRIPT}${meta.kind === 'sales' ? '\n<script type="module" src="/pilot.js"></script>' : ''}
 </body>
 </html>
 `
@@ -236,6 +260,16 @@ for (const lang of LANGS) {
     pages.get(path)[lang] = parse(file)
   }
 }
+
+// /blog: the list of posts in each language.
+pages.set('blog', Object.fromEntries(LANGS.map((lang) => {
+  const ui = UI[lang]
+  const posts = [...pages].filter(([, p]) => p[lang]?.meta.kind === 'post').map(([path, p]) => ({ path, ...p[lang].meta }))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.path.localeCompare(b.path))
+  const html = `<h1 class="ot-h1" id="top">${esc(ui.blogTitle)}</h1>\n<p>${esc(ui.blogText)}</p>\n<div class="posts">${posts.map((p) =>
+    `<a class="post-link" href="${PREFIX[lang]}/${p.path}"><time datetime="${p.date}">${niceDate(p.date, lang)}</time><b>${esc(p.title.replace(/ \| Only Tools$/, ''))}</b><span>${esc(p.description)}</span></a>`).join('\n')}</div>\n`
+  return [lang, { meta: { title: ui.blogTitle, description: ui.blogText, app: 'hub', kind: 'blog' }, html }]
+})))
 
 // The home page's texts live in copy.js: the English ones go into the HTML, so it reads well before the script runs.
 const homeFile = join(OUT, 'index.html')
