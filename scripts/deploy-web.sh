@@ -6,6 +6,9 @@ OUT=apps/landing/dist
 rm -rf apps/landing/dist && mkdir -p "$OUT"
 cp -R apps/landing/public/. "$OUT/"
 cp packages/ui/only-tools.css "$OUT/only-tools.css"
+# Seller details are not in this public repository; a real deploy stops here if they are missing.
+export SELLER_FILE="${SELLER_FILE:-$HOME/.config/only-tools/seller.json}"
+if [ "${1:-}" != "--build-only" ]; then export REQUIRE_SELLER=1; fi
 node scripts/build-pages.mjs "$OUT"
 if [ "${1:-}" = "--build-only" ]; then
   echo '{"domain":"auth.onlytools.click","clientId":"local"}' > "$OUT/config.json"; echo "built $OUT"; exit 0

@@ -63,4 +63,4 @@ We will publish any change on this page and, for significant changes, notify you
 
 ## Contact
 
-{{fop_name}}, {{address}}. Email: {{email}}. Phone: {{phone}}.
+{{fop_name}}, {{address}}. Email: {{email}}.

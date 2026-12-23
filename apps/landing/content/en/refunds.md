@@ -37,4 +37,4 @@ Refunds go to the same bank card through monobank, in the currency of the paymen
 
 ## Contacts
 
-{{fop_name}}, individual entrepreneur, tax ID {{tax_id}}. Email: {{email}}. Phone: {{phone}}.
+{{fop_name}}, individual entrepreneur, tax ID {{tax_id}}. Email: {{email}}.

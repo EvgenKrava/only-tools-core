@@ -70,4 +70,4 @@ These terms are governed by the law of Ukraine. Disputes are settled by negotiat
 
 ## 11. Provider details
 
-{{fop_name}}, individual entrepreneur. Tax ID: {{tax_id}}. Address: {{address}}. Email: {{email}}. Phone: {{phone}}. See also [contacts](/contacts).
+{{fop_name}}, individual entrepreneur. Tax ID: {{tax_id}}. Address: {{address}}. Email: {{email}}. See also [contacts](/contacts).

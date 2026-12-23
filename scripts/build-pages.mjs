@@ -27,6 +27,8 @@ const LANGS = ['en', 'uk', 'ru']
 const PREFIX = { en: '', uk: '/uk', ru: '/ru' }
 const LASTMOD = new Date().toISOString().slice(0, 10)
 const BUSINESS = JSON.parse(readFileSync(join(CONTENT, 'business.json'), 'utf8'))
+// The seller's personal details are kept out of this public repository, see the comment in business.json.
+if (process.env.SELLER_FILE && existsSync(process.env.SELLER_FILE)) Object.assign(BUSINESS, JSON.parse(readFileSync(process.env.SELLER_FILE, 'utf8')))
 const TO_FILL = { en: '[to be filled]', uk: '[буде заповнено]', ru: '[будет заполнено]' }
 const missing = new Set()
 /** {{name}} → business.json value: "name_<lang>" first, then "name"; empty values render a visible marker. */
@@ -307,4 +309,5 @@ ${sitemap.join('\n')}
 </urlset>
 `)
 console.log(`built ${sitemap.length - 1} pages into ${OUT}`)
+if (missing.size && process.env.REQUIRE_SELLER) throw new Error(`seller details missing: ${[...missing].join(', ')}. Fill ${process.env.SELLER_FILE}`)
 if (missing.size) console.warn(`business.json still has empty values: ${[...missing].join(', ')}`)

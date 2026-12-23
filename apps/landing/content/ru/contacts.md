@@ -1,6 +1,6 @@
 ---
 title: Контакты | Only Tools
-description: Как связаться с Only Tools: email, телефон и реквизиты продавца.
+description: Как связаться с Only Tools: email и реквизиты продавца.
 kind: legal
 ---
 # Контакты
@@ -10,7 +10,6 @@ kind: legal
 ## Напишите нам
 
 - **Email:** [{{email}}](mailto:{{email}})
-- **Телефон:** {{phone}}
 - **Время ответа:** обычно отвечаем на email в течение 1–2 рабочих дней.
 
 ## Реквизиты продавца
