@@ -63,4 +63,4 @@ kind: legal
 
 ## Контакти
 
-{{fop_name}}, {{address}}. Email: {{email}}. Телефон: {{phone}}.
+{{fop_name}}, {{address}}. Email: {{email}}.

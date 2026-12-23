@@ -1,6 +1,6 @@
 ---
 title: Contacts | Only Tools
-description: How to contact Only Tools: email, phone and seller details.
+description: How to contact Only Tools: email and seller details.
 kind: legal
 ---
 # Contacts
@@ -10,7 +10,6 @@ Questions, help with an app, access to MoneyLog, payments and refunds.
 ## Write to us
 
 - **Email:** [{{email}}](mailto:{{email}})
-- **Phone:** {{phone}}
 - **Reply time:** we usually answer email within 1–2 working days.
 
 ## Seller details

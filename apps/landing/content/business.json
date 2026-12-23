@@ -1,5 +1,5 @@
 {
-  "_comment": "Seller details shown on /terms, /privacy, /refunds and /contacts in every language. Fill the empty values, then run scripts/deploy-web.sh. Empty values render as a visible '[to be filled]' marker.",
+  "_comment": "Seller details shown on /terms, /privacy, /refunds and /contacts in every language. This repository is public, so the values stay empty here. The real ones live on the deploy machine in ~/.config/only-tools/seller.json (same keys; SELLER_FILE overrides the path). scripts/deploy-web.sh stops if any value is missing; a --build-only build shows '[to be filled]'.",
   "fop_name_uk": "",
   "fop_name_ru": "",
   "fop_name_en": "",
@@ -7,6 +7,5 @@
   "address_uk": "",
   "address_ru": "",
   "address_en": "",
-  "phone": "",
   "email": "oldfromkb@gmail.com"
 }
