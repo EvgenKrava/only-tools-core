@@ -18,6 +18,12 @@ describe('visits', () => {
     expect(sites.find((x) => x.id === 'onlytools')).toMatchObject({ since: null, people7d: 0 })
   })
 
+  it('counts named actions apart from visits', () => {
+    const e = (day: string, name: string, n: number) => ({ site: 'taro', day, name, n })
+    const taro = sumVisits([], '2027-01-20', [e('2027-01-20', 'year-buy', 2), e('2027-01-19', 'year-buy', 1), e('2026-12-01', 'year-buy', 5), e('2027-01-20', 'year-open', 9)]).find((x) => x.id === 'taro')
+    expect(taro).toMatchObject({ people30d: 0, events30d: { 'year-open': 9, 'year-buy': 3 } })
+  })
+
   it('gives each site its own cost', () => {
     expect(appForCostKeys('Project$rayon', 'aws:cloudformation:stack-name$')).toBe('rayon')
     expect(appForCostKeys('Project$', 'aws:cloudformation:stack-name$')).toBe('other')

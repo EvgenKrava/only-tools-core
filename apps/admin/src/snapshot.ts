@@ -18,7 +18,7 @@ export interface Snapshot {
     byApp: Record<string, { came: number; started: number; returned: number; couldReturn: number }>
   } | null
   /** Visits per site, counted by hit.js. */
-  sites?: { id: string; name: string; host: string; since: string | null; people7d: number; peoplePrev7d: number; people30d: number; opens30d: number }[] | null
+  sites?: { id: string; name: string; host: string; since: string | null; people7d: number; peoplePrev7d: number; people30d: number; opens30d: number; events30d?: Record<string, number> }[] | null
 }
 
 export interface Stats { snap: Snapshot | null; error: string; note: string; busy: boolean; refresh: () => void }

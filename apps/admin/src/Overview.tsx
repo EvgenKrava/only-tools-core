@@ -65,6 +65,9 @@ export function Overview({ stats: { snap, error, note, busy, refresh } }: { stat
                       <span><b>{s.since ? num(s.people30d) : '—'}</b><small>{t('siteMonth')}</small></span>
                       <span><b>{usd(cost.byApp[s.id === 'onlytools' ? 'core' : s.id]?.monthToDate ?? 0)}</b><small>{t('siteCost')}</small></span>
                     </span>
+                    {Object.entries(s.events30d ?? {}).length > 0 && (
+                      <span className="ot-caption">{t('siteMonth')}: {Object.entries(s.events30d!).map(([name, n]) => `${name} ${num(n)}`).join(' · ')}</span>
+                    )}
                   </span>
                 </a>
               ))}
