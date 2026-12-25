@@ -56,6 +56,10 @@ function Shell({ me }: { me: SessionUser }) {
     Promise.all([api<{ requests: { status: string }[] }>('/access'), api<{ leads: unknown[] }>('/leads')])
       .then(([a, l]) => setWaiting(a.requests.filter((r) => r.status === 'new').length + l.leads.length)).catch(() => {})
   }, [])
+  // Admins' own visits are not counted (hit.js reads this cookie on every site).
+  useEffect(() => {
+    if (location.hostname.endsWith('onlytools.click')) document.cookie = 'ot_nocount=1; path=/; max-age=31536000; samesite=lax; domain=onlytools.click'
+  }, [])
   useEffect(() => { if (!tab) navigate('/', { replace: true }) }, [tab])
   useEffect(() => { document.title = `${tab ? t(tab) : 'Admin'} · Only Tools` }, [tab, t])
   // A new page starts at the top; "back" returns to where the list was left.

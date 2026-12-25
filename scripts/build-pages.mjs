@@ -226,6 +226,7 @@ ${meta.date ? `  <meta property="article:published_time" content="${meta.date}">
   <link rel="stylesheet" href="/only-tools.css">
   <link rel="stylesheet" href="/landing.css">
   <link rel="stylesheet" href="/pages.css">${meta.kind === 'sales' || meta.kind === 'blog' ? '\n  <link rel="stylesheet" href="/pilot.css">' : ''}
+  <script defer src="https://onlytools.click/hit.js"></script>
 </head>
 <body class="ot-root page page--${esc(meta.kind || 'page')}">
 <div class="ot-shell">

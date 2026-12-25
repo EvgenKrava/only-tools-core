@@ -1,5 +1,5 @@
-// POST /api/access: the public "Request access" form and the enquiry form of /pilot. Its own Lambda with its own small role, so the only
-// endpoint open to strangers cannot reach the user pool.
+// POST /api/access: the public "Request access" form and the enquiry form of /pilot; POST /api/hit: the visit counter
+// (visits.ts). Their own Lambda with its own small role, so what is open to strangers cannot reach the user pool.
 // Spam guards: a hidden field only bots fill in, a daily limit per visitor and one for everybody, an API
 // Gateway throttle on this route, and nothing is ever emailed to the address in the form.
 import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda'
@@ -7,6 +7,7 @@ import { PublishCommand, SNSClient } from '@aws-sdk/client-sns'
 import { INVITE_APPS, LIMITS, bump, ipKey, parseRequest, saveRequest, visitorIp, type InviteApp } from './access'
 import { isLead, parseLead, saveLead } from './leads'
 import { HttpError } from './roles'
+import { saveHit } from './visits'
 
 const sns = new SNSClient({})
 const MAX_BODY = 4000
@@ -17,6 +18,10 @@ const json = (status: number, body: unknown): APIGatewayProxyResultV2 => ({
 
 export async function handler(event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> {
   try {
+    if (event.routeKey === 'POST /api/hit') {
+      await saveHit(event.headers.origin, bodyOf(event))
+      return { statusCode: 204 }
+    }
     await submit(event)
     // The same answer for a new and a repeated request: the form must not tell who already asked.
     return json(201, { ok: true })
@@ -27,8 +32,11 @@ export async function handler(event: APIGatewayProxyEventV2): Promise<APIGateway
   }
 }
 
+const bodyOf = (event: APIGatewayProxyEventV2): string =>
+  event.isBase64Encoded ? Buffer.from(event.body ?? '', 'base64').toString() : event.body ?? ''
+
 async function submit(event: APIGatewayProxyEventV2): Promise<void> {
-  const raw = event.isBase64Encoded ? Buffer.from(event.body ?? '', 'base64').toString() : event.body ?? ''
+  const raw = bodyOf(event)
   if (raw.length > MAX_BODY) throw new HttpError(400, 'Too long')
   let body: unknown
   try { body = JSON.parse(raw) } catch { throw new HttpError(400, 'Bad request') }

@@ -52,6 +52,27 @@ export function Overview({ stats: { snap, error, note, busy, refresh } }: { stat
         </div>
         {people ? <PeopleNote people={people} /> : <p className="tg-note">{t('peopleMissing')}</p>}
 
+        {snap.sites && (
+          <>
+            <h2 className="ot-h3" style={{ marginTop: 8 }}>{t('sites')}</h2>
+            <div className="tg-group">
+              {[...snap.sites].sort((x, y) => y.people30d - x.people30d).map((s) => (
+                <a key={s.id} className="tg-row" href={`https://${s.host}`} target="_blank" rel="noreferrer">
+                  <span className="tg-row__body">
+                    <span className="tg-row__head"><b className="tg-row__title">{s.name}</b></span>
+                    <span className="tg-row__nums">
+                      <span><b>{s.since ? num(s.people7d) : '—'}</b><small>{t('siteWeek', { n: num(s.peoplePrev7d) })}</small></span>
+                      <span><b>{s.since ? num(s.people30d) : '—'}</b><small>{t('siteMonth')}</small></span>
+                      <span><b>{usd(cost.byApp[s.id === 'onlytools' ? 'core' : s.id]?.monthToDate ?? 0)}</b><small>{t('siteCost')}</small></span>
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+            <p className="tg-note">{t('sitesHint')}</p>
+          </>
+        )}
+
         <h2 className="ot-h3" style={{ marginTop: 8 }}>{t('costs')}</h2>
         <div className="ot-grid">
           <div className="ot-card" data-app="hub">

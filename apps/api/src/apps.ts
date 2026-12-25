@@ -1,3 +1,5 @@
+import { SITES } from './visits'
+
 // What the admin dashboard knows about each app: how to find its cost, its Lambdas and its users.
 export interface AppInfo {
   id: string
@@ -34,5 +36,5 @@ export function appForCostKeys(projectKey: string, stackKey: string): string {
     (a.costTag.key === 'Project' && a.costTag.value === project) ||
     (a.costTag.key === 'aws:cloudformation:stack-name' && a.costTag.value === stack) ||
     (a.legacyStack !== undefined && a.legacyStack === stack))
-  return hit?.id ?? 'other'
+  return hit?.id ?? SITES.find((x) => x.id === project)?.id ?? 'other'
 }

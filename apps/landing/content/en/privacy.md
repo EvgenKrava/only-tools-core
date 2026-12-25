@@ -45,6 +45,8 @@ We do not sell personal data and do not use it for advertising.
 
 We use only what the apps need to work: sign-in tokens in your browser's storage and the `ot_lang` cookie that remembers your language. No advertising or tracking cookies.
 
+We count how many times each site is opened per day. The browser remembers only the date of its last visit, so that we count it once a day; we receive no identifier and do not store your address for this.
+
 ## How long we keep it
 
 Your data stays until you delete it or your account. Access requests and business enquiries are deleted 90 days after you send them, or earlier if we decline them or you ask us to. After you delete your account, the data is erased from the live database right away and from backups within 35 days.

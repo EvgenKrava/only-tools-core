@@ -128,6 +128,11 @@ resource "aws_apigatewayv2_stage" "default" {
     throttling_burst_limit = 5
     throttling_rate_limit  = 1
   }
+  route_settings {
+    route_key              = aws_apigatewayv2_route.hit.route_key
+    throttling_burst_limit = 20
+    throttling_rate_limit  = 5
+  }
 }
 
 resource "aws_lambda_permission" "api" {

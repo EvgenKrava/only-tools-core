@@ -3,7 +3,8 @@ import * as cognito from './cognito'
 import { deleteRequest, getRequest, isInviteApp, listRequests } from './access'
 import { approve } from './approve'
 import { deleteLead, listLeads } from './leads'
-import { buildSnapshot, loadSnapshot, saveSnapshot } from './stats'
+import { buildSnapshot, loadSnapshot, saveSnapshot, type Snapshot } from './stats'
+import { loadVisitsBySite } from './visits'
 import { alarms, recentErrors } from './errors'
 import { APPS, PLATFORM_ADMIN, ROLES, HttpError, assertCanChange, isRole, parseGroups } from './roles'
 
@@ -24,6 +25,11 @@ export async function handler(event: Event): Promise<APIGatewayProxyResultV2> {
   }
 }
 
+/** Visits are counted as they happen, so they are read fresh instead of once a day. */
+const withSites = async (snap: Snapshot) => ({
+  ...snap, sites: await loadVisitsBySite().catch((e: Error) => { console.error('site visits failed', e); return null }),
+})
+
 async function route(event: Event): Promise<APIGatewayProxyResultV2> {
   const claims = event.requestContext.authorizer.jwt.claims
   const actor = { sub: String(claims.sub), groups: parseGroups(claims['cognito:groups']) }
@@ -38,7 +44,7 @@ async function route(event: Event): Promise<APIGatewayProxyResultV2> {
   if (method === 'GET' && path === '/stats') {
     let snap = await loadSnapshot()
     if (!snap) { snap = await buildSnapshot(); await saveSnapshot(snap) }
-    return json(200, snap)
+    return json(200, await withSites(snap))
   }
   if (method === 'POST' && path === '/stats/refresh') {
     const snap = await loadSnapshot()
@@ -47,7 +53,7 @@ async function route(event: Event): Promise<APIGatewayProxyResultV2> {
     if (ageMs < 6 * 3_600_000) throw new HttpError(429, `Fresh enough: refreshed ${Math.round(ageMs / 60_000)} min ago. Next refresh in ${Math.ceil((6 * 3_600_000 - ageMs) / 60_000)} min.`)
     const fresh = await buildSnapshot()
     await saveSnapshot(fresh)
-    return json(200, fresh)
+    return json(200, await withSites(fresh))
   }
   if (method === 'GET' && path === '/errors') {
     const hours = Math.min(168, Math.max(1, Number(event.queryStringParameters?.hours ?? 24) || 24))

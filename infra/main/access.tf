@@ -96,6 +96,13 @@ resource "aws_apigatewayv2_route" "access" {
   target    = "integrations/${aws_apigatewayv2_integration.access.id}"
 }
 
+# Visit counter of every site (apps/api/src/visits.ts); same Lambda, it only adds to two numbers.
+resource "aws_apigatewayv2_route" "hit" {
+  api_id    = aws_apigatewayv2_api.main.id
+  route_key = "POST /api/hit"
+  target    = "integrations/${aws_apigatewayv2_integration.access.id}"
+}
+
 resource "aws_lambda_permission" "access" {
   statement_id  = "AllowApiGateway"
   action        = "lambda:InvokeFunction"
