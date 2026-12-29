@@ -7,6 +7,7 @@ import { AppPage } from './AppPage'
 import { Errors } from './Errors'
 import { Billing } from './Billing'
 import { More } from './More'
+import { Posts } from './Posts'
 import { LangSwitch, useT } from './i18n'
 import { Link, href, navigate, useRoute } from './router'
 import { useSnapshot } from './snapshot'
@@ -15,7 +16,7 @@ import { APPS } from './types'
 type Tab = 'overview' | 'users' | 'errors' | 'more'
 const TAB_PATH: Record<Tab, string> = { overview: '/', users: '/users', errors: '/errors', more: '/more' }
 /** Which tab is lit for each address; pages opened from a tab keep that tab lit. */
-const TAB_OF: Record<string, Tab> = { '': 'overview', apps: 'overview', users: 'users', errors: 'errors', more: 'more', billing: 'more' }
+const TAB_OF: Record<string, Tab> = { '': 'overview', apps: 'overview', users: 'users', errors: 'errors', more: 'more', billing: 'more', posts: 'more' }
 
 export function App() {
   const [me, setMe] = useState<SessionUser | null | undefined>(undefined)
@@ -107,6 +108,7 @@ function Shell({ me }: { me: SessionUser }) {
           {route.section === 'errors' && <Errors app={route.query.get('app')} />}
           {route.section === 'more' && <More me={me} />}
           {route.section === 'billing' && <Billing />}
+          {route.section === 'posts' && <Posts id={route.id} />}
         </main>
       </div>
     </div>

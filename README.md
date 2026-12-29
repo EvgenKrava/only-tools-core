@@ -14,6 +14,11 @@ Core owns what every app shares:
 - **Admin panel** at `onlytools.click/admin` (`admin.onlytools.click` redirects there): users, their roles in every app, app settings and
   metrics, in one place.
 
+- **Blog** at `onlytools.click/blog`: posts are written in the admin panel (More > Blog posts), kept in DynamoDB
+  (`onlytools-posts`) and served by one Lambda (`apps/api/src/blog-public.ts`). The page template and the menu are shared
+  with the static pages (`scripts/render.mjs`, `scripts/site-nav.mjs`), so after changing those run `terraform apply` too,
+  not only `deploy:web`. `apps/api/seed` holds the posts from before the move; the table is the source of truth.
+
 ## Apps
 
 | App | URL | Repo |
