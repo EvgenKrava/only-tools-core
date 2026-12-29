@@ -70,11 +70,20 @@ function api(t, invoiceUrl) {
     { date: '2026-12-12', mileage: 87450, cost: 2900, currency: 'UAH', category: 'oil_change', title: t.scan[0], works: works(t.scan[2]) },
     { date: '2026-12-12', mileage: 87450, cost: 1450, currency: 'UAH', category: 'brakes', title: t.scan[1], works: works(t.scan[3]) },
   ]
+  // What the API shows a buyer by default: no VIN, plate, costs or notes.
+  const { ownerId: _, nickname: __, ...own } = cars[0]
+  const latest = events.filter((e, i) => events.findIndex((x) => x.category === e.category) === i)
+  const publicCar = {
+    ...own, events: events.map(({ notes, ...e }) => ({ ...e, cost: 0 })),
+    summary: { recordCount: events.length, firstDate: events.at(-1).date, lastDate: events[0].date, spend: [], latest: latest.map(({ category, date, mileage }) => ({ category, date, mileage })) },
+  }
   const upload = { url: `${ORIGIN}/__api/upload`, fields: {} }
   return (method, path) => {
     const m = path.match(/^\/cars\/([^/]+)(\/.*)?$/)
     if (path === '/me') return { email: 'demo@example.com' }
+    if (path === '/email/subscription') return { available: false, enabled: false }
     if (path === '/cars') return cars
+    if (path === `/public/cars/${id(1)}`) return publicCar
     if (path === '/import/scan/presign') return { key: 'scan', upload }
     if (path === '/import/scan') return { events: scanned }
     if (path === '/upload') return {}
@@ -147,6 +156,10 @@ try {
     await page.getByText(t.reminders[0]).waitFor()
     await under(page.getByText(t.reminders[0]), 120)
     await save(page, 'carlog', lang, 'reminders-mobile')
+
+    await page.goto(`${ORIGIN}/s/${id(1)}`)
+    await page.getByText('RAV4').first().waitFor()
+    await save(page, 'carlog', lang, 'buyer-mobile')
     await page.context().close()
 
     page = await start(MOBILE)
