@@ -23,6 +23,7 @@ export function More({ me }: { me: SessionUser }) {
           </div>
         </div>
         <div className="tg-group">
+          <Link className="tg-row" to="/posts">{row('post', t('posts'), 'next')}</Link>
           <Link className="tg-row" to="/billing">{row('star', t('billing'), 'next')}</Link>
           <a className="tg-row" href="/">{row('home', t('openSite'), 'external')}</a>
         </div>

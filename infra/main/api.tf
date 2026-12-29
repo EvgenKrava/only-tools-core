@@ -43,7 +43,7 @@ data "aws_iam_policy_document" "api" {
   }
   statement {
     actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem", "dynamodb:Scan"]
-    resources = [aws_dynamodb_table.admin.arn]
+    resources = [aws_dynamodb_table.admin.arn, aws_dynamodb_table.posts.arn]
   }
   statement {
     # "Started using" counts: may see that a row exists in an app's table, never what is in it.

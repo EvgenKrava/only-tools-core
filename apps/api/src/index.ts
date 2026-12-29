@@ -3,6 +3,7 @@ import * as cognito from './cognito'
 import { deleteRequest, getRequest, isInviteApp, listRequests } from './access'
 import { approve } from './approve'
 import { deleteLead, listLeads } from './leads'
+import { checkShots, deletePost, getPost, isSlug, langsOf, listPosts, parsePost, postHtml, savePost } from './posts'
 import { buildSnapshot, loadSnapshot, saveSnapshot, type Snapshot } from './stats'
 import { loadVisitsBySite } from './visits'
 import { alarms, recentErrors } from './errors'
@@ -83,6 +84,33 @@ async function route(event: Event): Promise<APIGatewayProxyResultV2> {
     if (typeof body.id !== 'string' || !body.id) throw new HttpError(400, 'Unknown enquiry')
     await deleteLead(body.id)
     return json(200, { ok: true })
+  }
+
+  if (method === 'GET' && path === '/posts') {
+    return json(200, { posts: (await listPosts()).map(({ texts, ...p }) => ({ ...p, langs: langsOf({ texts }), titles: Object.fromEntries(langsOf({ texts }).map((l) => [l, texts[l]!.title])) })) })
+  }
+  if (method === 'POST' && path === '/posts/preview') {
+    const post = parsePost(body.slug, { ...body, status: 'draft' })
+    const lang = langsOf(post).find((l) => l === body.lang)
+    if (!lang) throw new HttpError(400, 'Nothing to show in this language yet.')
+    return json(200, { html: postHtml(post, lang) })
+  }
+  if (method === 'POST' && path === '/posts/delete') {
+    if (!isSlug(body.slug)) throw new HttpError(400, 'Unknown post')
+    await deletePost(body.slug)
+    return json(200, { ok: true })
+  }
+  const postSlug = path.match(/^\/posts\/([^/]+)$/)?.[1]
+  if (postSlug && method === 'GET') {
+    const post = await getPost(postSlug)
+    if (!post) throw new HttpError(400, 'This post is no longer there.')
+    return json(200, post)
+  }
+  // POST creates (never replaces an existing post), PUT changes.
+  if (postSlug && (method === 'POST' || method === 'PUT')) {
+    const post = parsePost(postSlug, body)
+    if (post.status === 'published') await checkShots(post)
+    return json(200, await savePost(post, method === 'POST'))
   }
 
   const m = path.match(/^\/users\/([^/]+)(?:\/(groups)\/([^/]+)|\/(enable|disable|signout))?$/)

@@ -88,6 +88,8 @@ resource "aws_cloudfront_distribution" "web" {
   default_root_object = "index.html"
   price_class         = "PriceClass_100"
   aliases             = [var.domain_name, local.www]
+  # The blog addresses must already answer when CloudFront starts sending visitors there.
+  depends_on = [aws_apigatewayv2_route.blog, aws_lambda_permission.blog]
 
   origin {
     domain_name              = aws_s3_bucket.web.bucket_regional_domain_name
@@ -115,6 +117,24 @@ resource "aws_cloudfront_distribution" "web" {
     compress                 = true
     cache_policy_id          = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad" # AWS managed: CachingDisabled
     origin_request_policy_id = "b689b0a8-53d0-40ab-baf2-68738e2966ac" # AWS managed: AllViewerExceptHostHeader
+  }
+
+  # The blog is read from the database (blog.tf). CloudFront keeps each page for as long as the Lambda says: a minute.
+  dynamic "ordered_cache_behavior" {
+    for_each = ["/blog*", "/uk/blog*", "/ru/blog*"]
+    content {
+      path_pattern           = ordered_cache_behavior.value
+      target_origin_id       = "api"
+      allowed_methods        = ["GET", "HEAD", "OPTIONS"]
+      cached_methods         = ["GET", "HEAD"]
+      viewer_protocol_policy = "redirect-to-https"
+      compress               = true
+      cache_policy_id        = "658327ea-f89d-4fab-a63d-7e88639e58f6" # AWS managed: CachingOptimized
+      function_association {
+        event_type   = "viewer-request"
+        function_arn = aws_cloudfront_function.viewer_request.arn
+      }
+    }
   }
 
   default_cache_behavior {

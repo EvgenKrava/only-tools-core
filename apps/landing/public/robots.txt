@@ -5,3 +5,4 @@ Disallow: /api/
 Disallow: /auth/
 
 Sitemap: https://onlytools.click/sitemap.xml
+Sitemap: https://onlytools.click/blog/sitemap.xml
