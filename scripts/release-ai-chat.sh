@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Builds packages/ai-chat and pushes it as the tag ai-chat-v<version>, which the apps install from GitHub.
-# The tag points to a commit of its own that holds only the built package.
+# Builds packages/ai-chat and pushes it as the branch ai-chat-v<version>, which the apps install from GitHub.
+# The branch has one commit that holds only the built package and never changes after the release. It is a
+# branch and not a tag because Claude's cloud sessions may push branches only.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 pkg="$root/packages/ai-chat"
-tag="ai-chat-v$(node -p "require('$pkg/package.json').version")"
+release="ai-chat-v$(node -p "require('$pkg/package.json').version")"
 
-if [ -n "$(git -C "$root" ls-remote --tags origin "refs/tags/$tag")" ]; then
-  echo "$tag is already released: raise the version in packages/ai-chat/package.json" >&2
+if [ -n "$(git -C "$root" ls-remote origin "refs/heads/$release")" ]; then
+  echo "$release is already released: raise the version in packages/ai-chat/package.json" >&2
   exit 1
 fi
 
@@ -29,8 +30,7 @@ node -e '
 
 export GIT_INDEX_FILE="$out/.index"
 git -C "$root" --work-tree="$out" add -f package.json README.md dist src
-commit="$(git -C "$root" commit-tree "$(git -C "$root" write-tree)" -m "release: $tag")"
+commit="$(git -C "$root" commit-tree "$(git -C "$root" write-tree)" -m "release: $release")"
 unset GIT_INDEX_FILE
-git -C "$root" tag "$tag" "$commit"
-git -C "$root" push origin "refs/tags/$tag"
-echo "Released $tag"
+git -C "$root" push origin "$commit:refs/heads/$release"
+echo "Released $release"
