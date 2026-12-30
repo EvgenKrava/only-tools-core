@@ -5,7 +5,7 @@ kind: legal
 ---
 # Privacy policy
 
-Effective date: 23 December 2026.
+Effective date: 31 December 2026.
 
 This policy explains how {{fop_name}}, individual entrepreneur, tax ID {{tax_id}} ("we"), handles personal data in the Only Tools apps at onlytools.click: CarLog, FoodLog and MoneyLog. We follow the Law of Ukraine "On Personal Data Protection" and, for users in the EU, the GDPR.
 
@@ -34,7 +34,7 @@ We do not sell personal data and do not use it for advertising.
 ## Who processes it for us
 
 - **Amazon Web Services** (region us-east-1, USA): hosting, database, file storage, sign-in, sending emails.
-- **AI providers:** when you scan an invoice or chat in CarLog, the text or image is sent to Claude models through Amazon Bedrock or Anthropic. These providers do not use the data to train models.
+- **AI models:** when you use an AI feature (scanning an invoice, importing text or chatting in CarLog; a photo of a label or a plate or the assistant in FoodLog; tips in MoneyLog), the text, photos and app data needed to answer are processed by AI models inside Amazon Bedrock, a service of Amazon Web Services. These are now mainly Qwen and DeepSeek. The data stays with Amazon Web Services: it is not passed to the companies that make the models and is not used to train them.
 - **ChatGPT (OpenAI):** only if you connect CarLog to ChatGPT. ChatGPT then receives the cars, service records, spending and reminders needed to answer you, and can save changes you ask for. OpenAI handles that data under its own privacy policy and your ChatGPT settings. You can disconnect CarLog in ChatGPT at any time.
 - **monobank personal API:** MoneyLog uses the personal token you connect to read your accounts and statement. It cannot make payments.
 - **Open Food Facts:** FoodLog sends only the barcode you scan to look up a product.
