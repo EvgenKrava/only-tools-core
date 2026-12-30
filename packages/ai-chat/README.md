@@ -71,11 +71,11 @@ Bedrock: DeepSeek V3.2 (`deepseek.v3.2`) for text, Qwen3 VL (`qwen.qwen3-vl-235b
 
 ## Releases
 
-Apps install a tag of this repository that holds only the built package:
+Apps install a branch of this repository that holds only the built package and is never changed after the release:
 
 ```json
 "@onlytools/ai-chat": "github:EvgenKrava/only-tools-core#ai-chat-v1.0.0"
 ```
 
 To release, raise `version` in `package.json`, merge, and run `scripts/release-ai-chat.sh` on `main`. Then change the
-tag in the apps.
+version in the apps.
