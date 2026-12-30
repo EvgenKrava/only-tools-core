@@ -1,0 +1,46 @@
+{
+  "name": "@onlytools/ai-chat",
+  "version": "1.0.0",
+  "description": "AI answers that stream in and keep going when the page is closed, the same way in every Only Tools app.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/protocol.d.ts",
+      "default": "./dist/protocol.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./ai-chat.css": "./src/ai-chat.css"
+  },
+  "files": [
+    "dist",
+    "src/ai-chat.css",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.900.0",
+    "@aws-sdk/lib-dynamodb": "^3.658.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-bedrock-runtime": {
+      "optional": true
+    },
+    "@aws-sdk/lib-dynamodb": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  }
+}
